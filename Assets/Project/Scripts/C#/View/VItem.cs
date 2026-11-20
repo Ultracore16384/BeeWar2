@@ -1,0 +1,41 @@
+using CustCalculations;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class VItem : MonoBehaviour
+{
+    public Item item { get; private set; }
+
+    private RectTransform _RTMain;
+    private UIMouseFollower _FollowerMain;
+
+    private bool _choosen = false;
+
+    private int id;
+    private static int i = 0;
+
+    private void Update()
+    {
+        _FollowerMain.enabled = _choosen;
+    }
+
+    public void OnClick()
+    {
+        if (_choosen ? ViewManager.Instance.TryRemoveItem(id) : ViewManager.Instance.TryPickItem(id)) _choosen = !_choosen;
+    }
+
+    public void Init(Item item)
+    {
+        id = i;
+        i++;
+        _RTMain = GetComponent<RectTransform>();
+        _FollowerMain = GetComponent<UIMouseFollower>();
+        this.item = item;
+        Vector2 factSize = CustomCalculations.needSizeWithSprite(item.icon);
+        float zRotationTo = factSize.x > factSize.y ? 90f : 0f;
+        _RTMain.localScale = new Vector3(factSize.x, factSize.y, 1f);
+        _RTMain.localRotation = Quaternion.Euler(0, 0, zRotationTo);
+
+        GetComponent<Image>().sprite = item.icon;
+    }
+}

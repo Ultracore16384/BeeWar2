@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4a8fcf064fbc1674da1b756514054a17
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - draggingBoxPrefab: {fileID: 5605832475668798577, guid: bba3e12be0681be49a9e04230f413ac5, type: 3}
+  - floor: {instanceID: 0}
+  - boxes: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
