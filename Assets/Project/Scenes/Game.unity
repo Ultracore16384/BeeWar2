@@ -9914,6 +9914,10 @@ PrefabInstance:
       propertyPath: duration
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 9206086041440976008, guid: 4187698613f5a594181212933702357b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7feab76ecdae56b47bae8f2d243d7137, type: 3}
     m_RemovedComponents:
     - {fileID: 5642832704953308978, guid: 4187698613f5a594181212933702357b, type: 3}
     m_RemovedGameObjects: []
