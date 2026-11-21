@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3b0b1349dda637e458fef7b047ae0f3e
+guid: c9680ec3b06efef44b12d102bb276669
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7398687956713181485
-    second: crowbar_0
+      213: -8896148319804150000
+    second: phone_and_mix_v_1.0_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 432
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,23 +126,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: crowbar_0
+      name: phone_and_mix_v_1.0_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 1
-        width: 432
-        height: 93
+        y: 128
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d2199d72f7b6da660800000000000000
-      internalID: 7398687956713181485
+      spriteID: 01fa2e8ac388a8480800000000000000
+      internalID: -8896148319804150000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: phone_and_mix_v_1.0_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 64
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7abe3fd31a924f041b0d7f6e9d23391f
+      internalID: -1024565346
       vertices: []
       indices: 
       edges: []
@@ -151,7 +173,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 15601eabed880c540a2b2a2ebe79058a
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +183,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      crowbar_0: 7398687956713181485
+      phone_and_mix_v_1.0_0: -8896148319804150000
+      phone_and_mix_v_1.0_1: -1024565346
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

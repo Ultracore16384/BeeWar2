@@ -4,6 +4,16 @@ namespace ScrMath
 
     public static class ScreenMath
     {
+        public static Vector2 mouseCanvasPosF()
+        {
+            return Input.mousePosition;
+        }
+
+        public static Vector2Int mouseCanvasPosI()
+        {
+            return Vector2Int.FloorToInt(mouseCanvasPosF());
+        }
+
         public static Vector2 worldMousePos()
         {
             return Camera.main.ScreenToWorldPoint(Input.mousePosition);

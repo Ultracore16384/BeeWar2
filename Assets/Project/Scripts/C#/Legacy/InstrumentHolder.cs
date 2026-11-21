@@ -28,7 +28,7 @@ public class InstrumentHolder : MonoBehaviour
         _have = true;
         _ImageInstrumentIcon.sprite = instrumentIcon;
         _ImageInstrumentIcon.color = new Color(1f, 1f, 1f, 1f);
-        await VisualTasks.LerpColorAlpha(f => VisualTasks.SLerp(f), v => _ImageMain.color = v, _ImageMain.color, 1f, 0.2f, 0.5f, System.Threading.CancellationToken.None);
+        await VisualTasks.LerpColorAlpha(f => VisualTasks.SLerp(f), v => _ImageMain.color = v, _ImageMain.color, 0f, 0f, 0.5f, System.Threading.CancellationToken.None);
     }
 
     private async void InstrumentRemove()
@@ -36,18 +36,18 @@ public class InstrumentHolder : MonoBehaviour
         _have = false;
         _ImageInstrumentIcon.color = new Color(1f, 1f, 1f, 0f);
         _ImageInstrumentIcon.sprite = null;
-        await VisualTasks.LerpColorAlpha(f => VisualTasks.SLerp(f), v => _ImageMain.color = v, _ImageMain.color, 0.2f, 1f, 0.5f, System.Threading.CancellationToken.None);
+        await VisualTasks.LerpColorAlpha(f => VisualTasks.SLerp(f), v => _ImageMain.color = v, _ImageMain.color, 0f, 0f, 0.5f, System.Threading.CancellationToken.None);
     }
 
     public void OnClick()
     {
         if (_have)
         {
-            if (ViewManager.Instance.TryChooseInstrument(instrumentType)) InstrumentRemove();
+            //if (ViewManager.Instance.TryChooseInstrument(instrumentType)) InstrumentRemove();
         }
         else
         {
-            if (ViewManager.Instance.TryRemoveInstrument(instrumentType)) InstrumentBack();
+            //if (ViewManager.Instance.TryRemoveInstrument(instrumentType)) InstrumentBack();
         }
     }
 }

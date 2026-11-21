@@ -100,6 +100,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3380960494630054268}
+  - component: {fileID: 1841682142117527990}
   - component: {fileID: 3495817231122695413}
   - component: {fileID: 8572205036694640379}
   - component: {fileID: 1462450688016179447}
@@ -126,6 +127,18 @@ Transform:
   - {fileID: 871922656319360511}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1841682142117527990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5605832475668798577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f026fba7cc91e1429d7354c0c21cdf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggingBox
 --- !u!212 &3495817231122695413
 SpriteRenderer:
   serializedVersion: 2
@@ -175,7 +188,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5729655590360138071, guid: 7f8eea2925c93a2488231fb53499acc9, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

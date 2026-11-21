@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using ScrMath;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -17,6 +18,11 @@ public class BoxData
         this.letter = letter;
         this.load = load;
     }
+
+    public BoxData Copy()
+    {
+        return new BoxData(letter, load);
+    }
 }
 
 public class BoxPosition
@@ -32,7 +38,6 @@ public class BoxPosition
         Vector2Int translate = position - _position;
         for (int i = 0; i < _chainPositions.Length; i++) _chainPositions[i] += translate;
         _position = position;
-        MonoBehaviour.print(_position);
     }
 
     public BoxPosition(MapBox mapBox, Vector2Int position)
@@ -57,7 +62,7 @@ public class Box
 
     public Box Copy()
     {
-        return new Box(onMap, data);
+        return new Box(onMap, data.Copy());
     }
 }
 
@@ -131,10 +136,15 @@ public class StructGrid
 
     public Box GetBoxCopy(Vector2Int pos)
     {
-        return boxesPull[GetID(pos)];
+        return GetBoxCopy(GetID(pos));
     }
 
-    public MapBox GetData(int id)
+    public Box GetBoxCopy(int id)
+    {
+        return boxesPull[id].Copy();
+    }
+
+    public MapBox GetScriptable(int id)
     {
         return boxesPull[id].onMap;
     }
@@ -233,14 +243,6 @@ public class BoxGrid : MonoBehaviour
         _structGrid = new StructGrid(boxes, possiblePositions.ToArray());
     }
 
-    private void Start()
-    {
-        string[] keys = BoxGenerator.getKeys();
-        Box[] test = new Box[keys.Length];
-        for (int i = 0; i < test.Length; i++) test[i] = BoxGenerator.Generate(keys[i], $"Box{i}");
-        _structGrid.AddBoxes(test);
-    }
-
     private void Update()
     {
         Vector2Int pos = _structGrid.WorldToMap(ScreenMath.worldMousePos());
@@ -251,22 +253,32 @@ public class BoxGrid : MonoBehaviour
         }
     }
 
-    private async UniTask dragBox(int mapID)
+    private async void dragBox(int mapID)
     {
         if (_dragging) return;
         _dragging = true;
+        try
+        {
+            await dragBoxTask(mapID);
+        }
+        catch (Exception ex)
+        {
+            //Debug.LogError(ex.ToString());
+        }
+        _dragging = false;
+    }
 
+    private async UniTask dragBoxTask(int mapID)
+    {
         _structGrid.RemoveFromMap(mapID);
 
-        MapBox mb = _structGrid.GetData(mapID);
-        Rigidbody2D Drag = Instantiate(draggingBoxPrefab, _structGrid.GetPos(mapID), Quaternion.identity).GetComponent<Rigidbody2D>();
-        Drag.GetComponent<BoxCollider2D>().size = new Vector2(1, mb.icon.rect.height / (float)mb.icon.rect.width);
+        Box box = _structGrid.GetBoxCopy(mapID);
+        DraggingBox Drag = Instantiate(draggingBoxPrefab, _structGrid.GetPos(mapID), Quaternion.identity).GetComponent<DraggingBox>();
+        Drag.Init(box);
         CancellationToken token = Drag.gameObject.GetCancellationTokenOnDestroy();
-        Drag.mass = mb.mass;
-        Drag.GetComponent<SpriteRenderer>().sprite = mb.icon;
         await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => Drag.transform.localScale = v, new Vector2(1f, 1f), new Vector2(1.2f, 1.2f), 1f, 0.5f, Drag.gameObject.GetCancellationTokenOnDestroy());
 
-        await UniTask.Yield();
+        await UniTask.Yield(token);
         while (!Input.GetMouseButtonDown(0))
         {
             Vector2 worldMousePos = ScreenMath.worldMousePos();
@@ -277,10 +289,13 @@ public class BoxGrid : MonoBehaviour
         }
 
         await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => Drag.transform.localScale = v, new Vector2(1.2f, 1.2f), new Vector2(1f, 1f), 1f, 0.5f, Drag.gameObject.GetCancellationTokenOnDestroy());
-        if (_structGrid.CanBeHere(mb, Drag.transform.position)) _structGrid.TranslateBox(mapID, Drag.transform.position);
+        if (_structGrid.CanBeHere(box.onMap, Drag.transform.position)) _structGrid.TranslateBox(mapID, Drag.transform.position);
         else _structGrid.AddToMap(mapID);
         Destroy(Drag.gameObject);
+    }
 
-        _dragging = false;
+    public void AddBoxes(Box[] toAdd)
+    {
+        _structGrid.AddBoxes(toAdd);
     }
 }

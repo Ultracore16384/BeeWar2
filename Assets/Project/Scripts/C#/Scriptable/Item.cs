@@ -2,10 +2,10 @@ using UnityEngine;
 
 public enum ItemType
 {
-    BoxPart = 0,
-    Humanitary = 1,
-    Build = 2,
-    Military = 3
+    Humanitary = 0,
+    Build = 1,
+    Military = 2,
+    Other = 3
 }
 
 [CreateAssetMenu(fileName = "Item", menuName = "ScriptableObjects/Item")]

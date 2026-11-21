@@ -7,9 +7,22 @@ namespace VslTasks
 
     public static class VisualTasks
     {
+        public static float Lerp(float k)
+        {
+            return k;
+        }
+
         public static float SLerp(float k)
         {
             return k * k;
+        }
+
+        public static float SILerp(float k)
+        {
+            float k3 = k * k * k;
+            float k4 = k3 * k;
+            float k5 = k4 * k;
+            return (10 * k3) - (15 * k4) + (6 * k5);
         }
 
         public static async UniTask LerpFloat(Func<float, float> f, Action<float> setValue, float start, float end, float inSeconds, CancellationToken ct)
@@ -95,6 +108,22 @@ namespace VslTasks
             }
 
             setQ(to);
+        }
+
+        public static async UniTask LerpString(Func<float, float> f, Action<string> setS, string from, string additive, float inSeconds, CancellationToken ct)
+        {
+            float endItIn = Time.time + inSeconds;
+            float k1 = additive.Length;
+
+            while (Time.time < endItIn)
+            {
+                float k2 = f(1 - ((endItIn - Time.time) / inSeconds));
+                string text = from + additive.Substring(0, (int)(k1 * k2));
+                setS(text);
+                await UniTask.Yield(ct);
+            }
+
+            setS(from + additive);
         }
     }
 }

@@ -8,56 +8,54 @@ using CustCalculations;
 using System.Collections.Generic;
 using System;
 using System.Linq;
-
-[System.Serializable]
-public struct InputInstrumentPrefab
-{
-    public string type;
-    public GameObject prefab;
-}
+using TMPro;
 
 public class ViewManager : MonoBehaviour
 {
     public static ViewManager Instance { get; private set; }
 
-    [SerializeField] private InputInstrumentPrefab[] InputInstrumentPrefabs;
-    private Dictionary<Type, GameObject> InstrumentPrefabs = new Dictionary<Type, GameObject>();
+    [SerializeField] private GameObject[] Instruments;
 
     [SerializeField] private GameObject ItemPrefab;
 
+    [SerializeField] private UIHolder left;
     [SerializeField] private GameObject itemsParent;
-    [SerializeField] private GameObject instrumentsParent;
     [SerializeField] private GameObject checkPanel;
-    [SerializeField] public RectTransform itemImg;
-    private Image itemImgImage;
+    [SerializeField] public RectTransform boxImg;
+    [SerializeField] private RectTransform listImg;
+
+    private TMP_Text listText;
+    private Image boxImgImage;
 
     private Box curBox;
-
-    private int pickedItemId = -1;
-    private string instrumentType;
-    private IInstrument curIntstrument;
+    public GameObject curPicked;
     private bool run = false;
 
     private void Awake()
     {
-        foreach (InputInstrumentPrefab input in InputInstrumentPrefabs) InstrumentPrefabs.Add(Type.GetType(input.type), input.prefab);
         Instance = this;
-        print($"ViewManager successfully loaded.");
     }
 
     private void Start()
     {
-        itemImgImage = itemImg.GetComponent<Image>();
+        listText = listImg.GetComponentInChildren<TMP_Text>();
+        boxImgImage = boxImg.GetComponent<Image>();
+
+        for (int i = 0; i < Instruments.Length; i++)
+        {
+            GameObject instantiated = Instantiate(Instruments[i], itemsParent.transform);
+            left.AddToStack(instantiated);
+        }
     }
 
     private void Update()
     {
-        if (haveInstrument() && Input.GetMouseButtonDown(0)) curIntstrument.Do();
+        if (Input.GetMouseButtonDown(0) && pickedSomeThing() && isInstrument(out IInstrument inst)) inst.Do();
     }
 
     public bool isBoxBuilded()
     {
-        return itemImg.gameObject.activeSelf;
+        return boxImg.gameObject.activeSelf;
     }
 
     public bool isActive()
@@ -65,26 +63,36 @@ public class ViewManager : MonoBehaviour
         return checkPanel.activeSelf;
     }
 
-    public bool haveInstrument()
+    public bool isInstrument(out IInstrument instrument)
     {
-        return curIntstrument != null;
+        IEnumerable<IInstrument> ie = curPicked.GetComponents<MonoBehaviour>().Where(c => c is IInstrument).Cast<IInstrument>();
+        instrument = ie.FirstOrDefault();
+        return ie.Any();
     }
 
-    public bool haveItem()
+    public bool pickedSomeThing()
     {
-        return pickedItemId != -1;
+        return curPicked != null && curPicked.activeSelf;
     }
 
-    private void InstantiateItem(Item item, Vector3 position)
+    public bool areWePickedIt(GameObject toCompare)
+    {
+        return curPicked == toCompare;
+    }
+
+    private VItem InstantiateItem(Item item, Vector3 position)
     {
         VItem created = Instantiate(ItemPrefab, position, Quaternion.identity, itemsParent.transform).GetComponent<VItem>();
         created.Init(item);
+        return created;
     }
 
-    private void InstantiateInstrument(string type)
+    private void SetDataList(Box box)
     {
-        curIntstrument = Instantiate(InstrumentPrefabs[Type.GetType(type)], Input.mousePosition, Quaternion.identity, instrumentsParent.transform).GetComponents<MonoBehaviour>().Where(c => c is IInstrument).Cast<IInstrument>().FirstOrDefault();
-        instrumentType = type;
+        listImg.parent = boxImg;
+        listText.text = box.data.letter;
+        listImg.localPosition = box.onMap.dataListShiftPixels;
+        listImg.gameObject.SetActive(box.onMap.haveDataList);
     }
 
     public async void TryView(Box box, Vector2 worldPos)
@@ -95,57 +103,46 @@ public class ViewManager : MonoBehaviour
 
     public async void TryClose()
     {
-        if (!isActive() || run || instrumentsParent.transform.childCount > 0 || itemsParent.transform.childCount > 0 || !isBoxBuilded()) return;
+        for (int i = 0; i < itemsParent.transform.childCount; i++) if (itemsParent.transform.GetChild(i).gameObject.activeSelf) return;
+        if (!isActive() || run || !isBoxBuilded()) return;
         await closeView();
     }
 
     public bool TryBrokeBox()
     {
         if (!isBoxBuilded()) return false;
-        itemImg.gameObject.SetActive(false);
-        InstantiateItem(curBox.onMap.boxDown[(int)curBox.data.load].massive[0], itemImg.position);
-        InstantiateItem(curBox.onMap.boxUp, itemImg.position);
+
+        boxImg.gameObject.SetActive(false);
+        InstantiateItem(curBox.onMap.boxDown[(int)curBox.data.load].massive[0], boxImg.position);
+        listImg.parent = InstantiateItem(curBox.onMap.boxUp, boxImg.position).transform;
         return true;
     }
 
     public bool TryBuildBox()
     {
         if (isBoxBuilded()) return false;
+
+        SetDataList(curBox);
         for (int i = 0; i < itemsParent.transform.childCount; i++)
         {
             Transform child = itemsParent.transform.GetChild(i);
             if (child.tag == "VItem") Destroy(child.gameObject);
         }
-        itemImg.gameObject.SetActive(true);
+        boxImg.gameObject.SetActive(true);
         return true;
     }
 
-    public bool TryChooseInstrument(string type)
+    public bool TryChoose(GameObject obj)
     {
-        if (haveInstrument() || haveItem()) return false;
-        InstantiateInstrument(type);
+        if (pickedSomeThing()) return false;
+        curPicked = obj;
         return true;
     }
 
-    public bool TryRemoveInstrument(string type)
+    public bool TryRemove(GameObject obj)
     {
-        if (!haveInstrument() || instrumentType != type) return false;
-        curIntstrument.Destroy();
-        curIntstrument = null;
-        return true;
-    }
-
-    public bool TryPickItem(int id)
-    {
-        if (haveItem() || haveInstrument()) return false;
-        pickedItemId = id;
-        return true;
-    }
-
-    public bool TryRemoveItem(int id)
-    {
-        if (pickedItemId != id) return false;
-        pickedItemId = -1;
+        if (!pickedSomeThing() || !areWePickedIt(obj)) return false;
+        curPicked = null;
         return true;
     }
 
@@ -153,16 +150,17 @@ public class ViewManager : MonoBehaviour
     {
         run = true;
         curBox = box;
+        SetDataList(box);
         checkPanel.SetActive(true);
-        itemImgImage.sprite = box.onMap.icon;
-        itemImg.position = ScreenMath.worldToCanvas(worldPos);
+        boxImgImage.sprite = box.onMap.icon;
+        boxImg.position = ScreenMath.worldToCanvas(worldPos);
 
         Vector2 factSize = CustomCalculations.needSizeWithSprite(box.onMap.icon);
         float zRotationTo = factSize.x > factSize.y ? 90f : 0f;
 
-        VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => itemImg.localScale = v, factSize * 0.01f, factSize * 4f, 1f, 1f, CancellationToken.None);
-        VisualTasks.LerpQuaternion(f => VisualTasks.SLerp(f), setQ: v => itemImg.rotation = v, Quaternion.identity, Quaternion.Euler(0, 0, zRotationTo), 1f, CancellationToken.None);
-        VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => itemImg.position = v, itemImg.position, new Vector2(Screen.width / 2f, Screen.height / 2f), 0f, 1f, CancellationToken.None);
+        VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => boxImg.localScale = v, factSize * 0.01f, factSize * 4f, 1f, 1f, CancellationToken.None);
+        VisualTasks.LerpQuaternion(f => VisualTasks.SLerp(f), setQ: v => boxImg.rotation = v, Quaternion.identity, Quaternion.Euler(0, 0, zRotationTo), 1f, CancellationToken.None);
+        VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => boxImg.position = v, boxImg.position, new Vector2(Screen.width / 2f, Screen.height / 2f), 0f, 1f, CancellationToken.None);
 
         await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => checkPanel.GetComponent<CanvasGroup>().alpha = v, true, 0.5f, CancellationToken.None);
         run = false;

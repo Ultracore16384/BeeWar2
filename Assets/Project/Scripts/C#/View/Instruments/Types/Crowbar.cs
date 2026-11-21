@@ -11,7 +11,7 @@ public class Crowbar : MonoBehaviour, IInstrument
 
     public void Do()
     {
-        if (Vector2.Distance(_RTMain.position, ViewManager.Instance.itemImg.position) < 300f) ViewManager.Instance.TryBrokeBox();
+        if (Vector2.Distance(_RTMain.position, ViewManager.Instance.boxImg.position) < 300f) ViewManager.Instance.TryBrokeBox();
         print("Crowbar have been used!");
     }
 

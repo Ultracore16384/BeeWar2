@@ -21,7 +21,7 @@ public class VItem : MonoBehaviour
 
     public void OnClick()
     {
-        if (_choosen ? ViewManager.Instance.TryRemoveItem(id) : ViewManager.Instance.TryPickItem(id)) _choosen = !_choosen;
+        if (_choosen ? ViewManager.Instance.TryRemove(gameObject) : ViewManager.Instance.TryChoose(gameObject)) _choosen = !_choosen;
     }
 
     public void Init(Item item)

@@ -11,7 +11,7 @@ public class Hammer : MonoBehaviour, IInstrument
 
     public void Do()
     {
-        if (Vector2.Distance(_RTMain.position, ViewManager.Instance.itemImg.position) < 300f) ViewManager.Instance.TryBuildBox();
+        if (Vector2.Distance(_RTMain.position, ViewManager.Instance.boxImg.position) < 300f) ViewManager.Instance.TryBuildBox();
         print("Hammer have been used!");
     }
 

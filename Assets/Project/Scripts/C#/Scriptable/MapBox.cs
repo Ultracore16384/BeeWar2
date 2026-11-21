@@ -28,5 +28,7 @@ public class MapBox : ScriptableObject
     public float mass;
     public ItemMassive[] boxDown;
     public Item boxUp;
+    public bool haveDataList;
+    public Vector2 dataListShiftPixels;
     public bool military;
 }

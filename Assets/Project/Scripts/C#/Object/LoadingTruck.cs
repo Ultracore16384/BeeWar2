@@ -1,0 +1,43 @@
+using Cysharp.Threading.Tasks;
+using System.Threading;
+using UnityEngine;
+using VslTasks;
+
+public class LoadingTruck : MonoBehaviour
+{
+    [SerializeField] private LoadingZone loadingZone;
+
+    [SerializeField] private float summaryMovesIn = 6f;
+    [SerializeField] private Vector2 shift;
+
+    private Vector2 start;
+    private Vector2 end;
+
+    private void Awake()
+    {
+        start = transform.position;
+        end = start + shift;
+    }
+
+    private void Start()
+    {
+        if (!loadingZone) loadingZone = GetComponentInChildren<LoadingZone>();
+    }
+
+    public int Next()
+    {
+        Move();
+        return loadingZone.Check();
+    }
+
+    private async UniTask Move()
+    {
+        loadingZone.SetActive(false);
+        transform.localScale = new Vector3(1f, 1f, 1f);
+        await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SILerp(f), setPos: v => transform.position = v, start, end, 0f, summaryMovesIn * 0.5f, CancellationToken.None);
+        transform.localScale = new Vector3(-1f, 1f, 1f);
+        await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SILerp(f), setPos: v => transform.position = v, end, start, 0f, summaryMovesIn * 0.5f, CancellationToken.None);
+        transform.localScale = new Vector3(1f, 1f, 1f);
+        loadingZone.SetActive(true);
+    }
+}

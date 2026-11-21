@@ -8,6 +8,7 @@ public class DynamicLight : MonoBehaviour
     [SerializeField] private float _intensityMax;
 
     private float _intensityDeltaMax;
+    private float _shift;
 
     private Light2D _mainLight;
 
@@ -15,10 +16,11 @@ public class DynamicLight : MonoBehaviour
     {
         _mainLight = GetComponent<Light2D>();
         _intensityDeltaMax = _intensityMax - _intensityMin;
+        _shift = Random.Range(0f, 10000f);
     }
 
     private void Update()
     {
-        _mainLight.intensity = _intensityMin + (Mathf.PerlinNoise1D(Time.time * _dynamicK) * _intensityDeltaMax);
+        _mainLight.intensity = _intensityMin + (Mathf.PerlinNoise1D(_shift + (Time.time * _dynamicK)) * _intensityDeltaMax);
     }
 }
