@@ -36,7 +36,7 @@ public class DialogueSystem : MonoBehaviour
         while(queue.Count > 0)
         {
             string text = queue.Last();
-            await VisualTasks.LerpString(f => VisualTasks.Lerp(f), setS: v => dialogueText.text = v, "", text, 4f, CancellationToken.None);
+            await VisualTasks.LerpString(f => VisualTasks.Lerp(f), setS: v => dialogueText.text = v, "", text, text.Length / 5f, CancellationToken.None);
             await WaitForSkip();
             queue.RemoveAt(queue.Count - 1);
         }

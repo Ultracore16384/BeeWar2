@@ -10,9 +10,7 @@ public class VItem : MonoBehaviour
     private UIMouseFollower _FollowerMain;
 
     private bool _choosen = false;
-
-    private int id;
-    private static int i = 0;
+    private string _id;
 
     private void Update()
     {
@@ -24,10 +22,14 @@ public class VItem : MonoBehaviour
         if (_choosen ? ViewManager.Instance.TryRemove(gameObject) : ViewManager.Instance.TryChoose(gameObject)) _choosen = !_choosen;
     }
 
-    public void Init(Item item)
+    public string GetId()
     {
-        id = i;
-        i++;
+        return (string)_id.Clone();
+    }
+
+    public void Init(Item item, string ID)
+    {
+        _id = ID;
         _RTMain = GetComponent<RectTransform>();
         _FollowerMain = GetComponent<UIMouseFollower>();
         this.item = item;

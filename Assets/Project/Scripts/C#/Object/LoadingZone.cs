@@ -21,7 +21,7 @@ public class LoadingZone : MonoBehaviour
     public int Check()
     {
         int c = 0;
-        foreach (Box box in load.ToArray()) if (box.data.load != loadType) c++;
+        foreach (Box box in load.ToArray()) if (box.data.load == loadType) c++;
         return c;
     }
 

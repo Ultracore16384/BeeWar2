@@ -27,6 +27,8 @@ public class ViewManager : MonoBehaviour
     private TMP_Text listText;
     private Image boxImgImage;
 
+    private BoxGrid fromGrid;
+    private Vector2Int fromPos;
     private Box curBox;
     public GameObject curPicked;
     private bool run = false;
@@ -51,6 +53,7 @@ public class ViewManager : MonoBehaviour
     private void Update()
     {
         if (Input.GetMouseButtonDown(0) && pickedSomeThing() && isInstrument(out IInstrument inst)) inst.Do();
+        if (Input.GetKeyDown(KeyCode.Tab)) TryView(null, Vector2.zero, FindFirstObjectByType<BoxGrid>(), Vector2Int.zero);
     }
 
     public bool isBoxBuilded()
@@ -83,7 +86,7 @@ public class ViewManager : MonoBehaviour
     private VItem InstantiateItem(Item item, Vector3 position)
     {
         VItem created = Instantiate(ItemPrefab, position, Quaternion.identity, itemsParent.transform).GetComponent<VItem>();
-        created.Init(item);
+        created.Init(item, curBox.onMap.name);
         return created;
     }
 
@@ -95,16 +98,18 @@ public class ViewManager : MonoBehaviour
         listImg.gameObject.SetActive(box.onMap.haveDataList);
     }
 
-    public async void TryView(Box box, Vector2 worldPos)
-    {
-        if (isActive() || run) return;
-        await ViewBox(box, worldPos);
-    }
-
     public async void TryClose()
     {
-        for (int i = 0; i < itemsParent.transform.childCount; i++) if (itemsParent.transform.GetChild(i).gameObject.activeSelf) return;
-        if (!isActive() || run || !isBoxBuilded()) return;
+        if (!isActive() || run) return;
+
+        for (int i = 0; i < itemsParent.transform.childCount; i++)
+        {
+            GameObject obj = itemsParent.transform.GetChild(i).gameObject;
+            if (!obj.activeSelf) continue;
+
+            left.AddToStack(obj);
+        }
+        if (isBoxBuilded()) fromGrid.AddBoxes(new Box[] { curBox });
         await closeView();
     }
 
@@ -118,17 +123,55 @@ public class ViewManager : MonoBehaviour
         return true;
     }
 
+    private void BuildBox(Box box)
+    {
+        bool isNull = box == null;
+        curBox = box;
+        boxImg.gameObject.SetActive(!isNull);
+        boxImgImage.sprite = isNull ? null : box.onMap.icon;
+        //if (box != null) SetDataList(curBox);
+    }
+
     public bool TryBuildBox()
     {
         if (isBoxBuilded()) return false;
 
-        SetDataList(curBox);
+        Dictionary<string, VItem> boxDowns = new Dictionary<string, VItem>();
+        List<VItem> boxUps = new List<VItem>();
         for (int i = 0; i < itemsParent.transform.childCount; i++)
         {
-            Transform child = itemsParent.transform.GetChild(i);
-            if (child.tag == "VItem") Destroy(child.gameObject);
+            GameObject obj = itemsParent.transform.GetChild(i).gameObject;
+            if (obj.TryGetComponent<VItem>(out VItem component))
+            {
+                if (component.item.type == ItemType.Other)
+                {
+                    boxUps.Add(component);
+                    continue;
+                }
+
+                string id = component.GetId();
+                boxDowns.TryAdd(id, component);
+            }
         }
-        boxImg.gameObject.SetActive(true);
+
+        bool finded = false;
+        GameObject boxUp = null;
+        VItem boxDown = null;
+        foreach (VItem v in boxUps.ToArray())
+        {
+            string id = v.GetId();
+            if (!boxDowns.ContainsKey(id)) continue;
+
+            boxUp = v.gameObject;
+            boxDown = boxDowns[id];
+            finded = true;
+            break;
+        }
+        if (!finded) return false;
+
+        BuildBox(BoxGenerator.Generate(boxDown.GetId(), "", boxDown.item.type));
+        Destroy(boxUp);
+        Destroy(boxDown.gameObject);
         return true;
     }
 
@@ -146,13 +189,27 @@ public class ViewManager : MonoBehaviour
         return true;
     }
 
-    private async UniTask ViewBox(Box box, Vector2 worldPos)
+    public bool TryView(Box box, Vector2 worldPos, BoxGrid fromGrid, Vector2Int fromPos)
+    {
+        if (isActive() || run) return false;
+        this.fromGrid = fromGrid;
+        this.fromPos = fromPos;
+        BuildBox(box);
+        View(worldPos);
+        return true;
+    }
+
+    private async void View(Vector2 worldPos)
     {
         run = true;
-        curBox = box;
-        SetDataList(box);
         checkPanel.SetActive(true);
-        boxImgImage.sprite = box.onMap.icon;
+        if (curBox != null) ViewBox(curBox, worldPos);
+        await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => checkPanel.GetComponent<CanvasGroup>().alpha = v, true, 0.5f, CancellationToken.None);
+        run = false;
+    } 
+
+    private async void ViewBox(Box box, Vector2 worldPos)
+    {   
         boxImg.position = ScreenMath.worldToCanvas(worldPos);
 
         Vector2 factSize = CustomCalculations.needSizeWithSprite(box.onMap.icon);
@@ -161,9 +218,6 @@ public class ViewManager : MonoBehaviour
         VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => boxImg.localScale = v, factSize * 0.01f, factSize * 4f, 1f, 1f, CancellationToken.None);
         VisualTasks.LerpQuaternion(f => VisualTasks.SLerp(f), setQ: v => boxImg.rotation = v, Quaternion.identity, Quaternion.Euler(0, 0, zRotationTo), 1f, CancellationToken.None);
         VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SLerp(f), setPos: v => boxImg.position = v, boxImg.position, new Vector2(Screen.width / 2f, Screen.height / 2f), 0f, 1f, CancellationToken.None);
-
-        await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => checkPanel.GetComponent<CanvasGroup>().alpha = v, true, 0.5f, CancellationToken.None);
-        run = false;
     }
 
     private async UniTask closeView()

@@ -40,6 +40,7 @@ public class UIHolder : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         if (source == null || source.sprite == null) return false;
 
         _saved.Add(uiObject);
+        uiObject.GetComponent<RectTransform>().position = GetComponent<RectTransform>().position;
         uiObject.SetActive(false);
 
         GameObject go = new GameObject($"StackCard_{_cards.Count}");

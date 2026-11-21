@@ -87,6 +87,16 @@ public class StructGrid
         return map.ContainsKey(pos);
     }
 
+    public bool IsHereABox(Vector2Int pos)
+    {
+        return IsExists(pos) && map[WorldToMap(pos)] != -1;
+    }
+
+    public bool IsHereABox(Vector2 pos)
+    {
+        return IsHereABox(WorldToMap(pos));
+    }
+
     public bool CanBeHere(MapBox box, Vector2 pos)
     {
         foreach (Vector2Int c in new BoxPosition(box, WorldToMap(pos)).chainPoses) if (!IsExists(c) || (IsExists(c) && GetID(c) != -1)) return false;
@@ -249,7 +259,10 @@ public class BoxGrid : MonoBehaviour
         if (_structGrid.IsExists(pos) && _structGrid.GetID(pos) != -1)
         {
             if (Input.GetMouseButtonDown(0)) dragBox(_structGrid.GetID(pos));
-            else if (Input.GetMouseButtonDown(1)) ViewManager.Instance.TryView(_structGrid.GetBoxCopy(pos), _structGrid.MapToWorld(pos));
+            else if (Input.GetMouseButtonDown(1))
+            {
+                if (ViewManager.Instance.TryView(_structGrid.GetBoxCopy(pos), _structGrid.MapToWorld(pos), this, pos)) _structGrid.RemoveFromMap(_structGrid.GetID(pos));
+            }
         }
     }
 
@@ -292,6 +305,16 @@ public class BoxGrid : MonoBehaviour
         if (_structGrid.CanBeHere(box.onMap, Drag.transform.position)) _structGrid.TranslateBox(mapID, Drag.transform.position);
         else _structGrid.AddToMap(mapID);
         Destroy(Drag.gameObject);
+    }
+
+    public bool Contains(Vector2Int on)
+    {
+        return _structGrid.IsHereABox(on);
+    }
+
+    public bool Contains(Vector2 on)
+    {
+        return _structGrid.IsHereABox(on);
     }
 
     public void AddBoxes(Box[] toAdd)

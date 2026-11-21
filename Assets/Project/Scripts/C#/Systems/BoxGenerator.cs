@@ -8,9 +8,14 @@ public static class BoxGenerator
     private static MapBox[] MilitaryBoxes;
     private static MapBox[] CivilianBoxes;
 
+    public static Box Generate(string type, string letter, ItemType load)
+    {
+        return new Box(BoxTypes[type], new BoxData(letter, load));
+    }
+
     public static Box Generate(string type, string letter)
     {
-        return new Box(BoxTypes[type], new BoxData(letter, BoxTypes[type].military ? ItemType.Military : (ItemType)Random.Range(0, 2)));
+        return Generate(type, letter, BoxTypes[type].military ? ItemType.Military : (ItemType)Random.Range(0, 2));
     }
 
     public static Box[] Generate(ItemType withItem, int count)
