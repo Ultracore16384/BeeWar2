@@ -1,4 +1,4 @@
-namespace CustCalculations
+namespace Project.Libraries.CustomCalculations
 {
     using UnityEngine;
 
@@ -22,6 +22,13 @@ namespace CustCalculations
                 Vector2Int divided = Vector2Int.FloorToInt(vector / offset);
                 return divided.x == divided.y ? divided.x : returnIfCannot;
             }
+        }
+
+        public static int getRotateSpriteIndexByPosDelta(Vector2 from, Vector2 to)
+        {
+            Vector2 delta = to - from;
+            float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
+            return Mathf.RoundToInt(angle / 90f);
         }
     }
 }

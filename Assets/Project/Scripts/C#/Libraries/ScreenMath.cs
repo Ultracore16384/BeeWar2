@@ -1,4 +1,4 @@
-namespace ScrMath
+namespace Project.Libraries.ScreenMath
 {
     using UnityEngine;
 

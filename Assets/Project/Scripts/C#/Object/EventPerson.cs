@@ -1,59 +1,49 @@
 using Cysharp.Threading.Tasks;
-using System.Threading;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using VslTasks;
 
 public class EventPerson : MonoBehaviour
 {
-    [SerializeField] private Vector2 move1;
-    [SerializeField] private Vector2 move2;
-    [SerializeField] private float duration = 2f;
+    private Animator _animator;
 
-    private bool allgood = false;
-    private CancellationToken _cts;
+    private ItemType _checkFor;
+    private bool _gotIt = false;
 
     private void OnEnable()
     {
-        _cts = gameObject.GetCancellationTokenOnDestroy();
-        Lifetime();
+        _animator = GetComponent<Animator>();
     }
 
-    private async UniTask MoveTo(Vector2 to)
+    public void SetAnimator(int rotate)
     {
-        await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.Lerp(f), pos => transform.position = pos, transform.position, to, transform.position.z, duration, _cts);
-    }
-
-    private void SetPPP()
-    {
-        allgood = true;
+        _animator.SetInteger("Rotate", rotate);
     }
 
     public void Check()
     {
-        if (ViewManager.Instance.pickedSomeThing() && ViewManager.Instance.curPicked.TryGetComponent<VItem>(out VItem vitem) && vitem.item.type == ItemType.Humanitary)
+        if (_gotIt) return;
+
+        if (ViewManager.Instance.isItem(out VItem vitem) && vitem.item.type == _checkFor && ViewManager.Instance.TryRemove(out GameObject obj))
         {
-            SetPPP();
-            Destroy(ViewManager.Instance.curPicked);
+            _gotIt = true;
+            Destroy(obj);
         }
     }
 
-    private async UniTask awtergrae()
+    public void Init(ItemType checkFor)
     {
-        float end = Time.time + 30f;
-        while (Time.time < end)
+        this._checkFor = checkFor;
+    }
+
+    public async UniTask WaitForSuccess()
+    {
+        while (!_gotIt)
         {
-            if (allgood) break;
             await UniTask.Yield();
         }
     }
 
-    private async void Lifetime()
+    public void Destroy()
     {
-        await MoveTo(move1);
-        DialogueSystem.Instance.AddToQueue(new string[] { "Срочно нужны медикаменты! В цеху раненные!" });
-        await awtergrae();
-        if (allgood) LevelManager.Instance.asdkg("SoldierHelped");
-        await MoveTo(move2);
+        Destroy(gameObject);
     }
 }

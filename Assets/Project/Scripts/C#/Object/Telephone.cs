@@ -1,27 +1,40 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class Telephone : MonoBehaviour
 {
+    private Animator _animator;
+
     private bool requesting = false;
-    private string[] text;
+    private Dialogue[] dialogue;
+
+    private void Awake()
+    {
+        _animator = GetComponent<Animator>();
+    }
+
+    private void ManageAnimator()
+    {
+        _animator.SetBool("Calling", requesting);
+    }
 
     public void OnClick()
     {
         if (!requesting) return;
 
-        DialogueSystem.Instance.AddToQueue(text);
+        DialogueManager.Instance.AddToQueue(dialogue);
         requesting = false;
 
-        //
-        GetComponent<SpriteRenderer>().color = Color.white;
+        ManageAnimator();
     }
 
-    public void TryCall(string[] text)
+    public void TryCall(Dialogue[] dialogues)
     {
-        requesting = true;
-        this.text = text;
+        if (requesting || DialogueManager.Instance.speaks) return;
 
-        //
-        GetComponent<SpriteRenderer>().color = Color.red;
+        requesting = true;
+        this.dialogue = dialogues;
+
+        ManageAnimator();
     }
 }

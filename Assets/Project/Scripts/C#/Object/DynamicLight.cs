@@ -16,7 +16,7 @@ public class DynamicLight : MonoBehaviour
     {
         _mainLight = GetComponent<Light2D>();
         _intensityDeltaMax = _intensityMax - _intensityMin;
-        _shift = Random.Range(0f, 10000f);
+        _shift = UnityEngine.Random.Range(0f, 10000f);
     }
 
     private void Update()

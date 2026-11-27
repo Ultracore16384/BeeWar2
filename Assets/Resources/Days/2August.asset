@@ -12,12 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03ed546817319d343bd70a133d63cdc9, type: 3}
   m_Name: 2August
   m_EditorClassIdentifier: Assembly-CSharp::Day
+  dailyLearn:
+  - text:
+    - 
+    needsFlag: None
   cargos:
-  - loadTypeCount: 000000000100000009000000
-  - loadTypeCount: 010000000000000009000000
-  - loadTypeCount: 020000000300000006000000
-  - loadTypeCount: 040000000100000006000000
-  - loadTypeCount: 070000000400000000000000
+  - loadTypeCount: 00000000000000000000000000000000
+  - loadTypeCount: 00000000000000000000000000000000
+  - loadTypeCount: 00000000000000000000000000000000
+  - loadTypeCount: 00000000000000000000000000000000
+  - loadTypeCount: 00000000000000000000000000000000
   beginOfDayNews:
   - news: "\u0412\u044B \u043F\u043E\u043C\u043E\u0433\u043B\u0438 \u043C\u0435\u0434\u0438\u043A\u0430\u043C\u0435\u043D\u0442\u0430\u043C\u0438
       \u043D\u0430\u0448\u0438\u043C \u0440\u0430\u043D\u0435\u043D\u044B\u043C \u0441\u043E\u043B\u0434\u0430\u0442\u0430\u043C.
@@ -39,3 +43,4 @@ MonoBehaviour:
     requement:
       flags: []
   possibleFlags: []
+  boxLetterDamagedProbability: 0.66

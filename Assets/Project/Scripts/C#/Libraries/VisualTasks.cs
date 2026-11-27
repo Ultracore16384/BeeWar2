@@ -1,4 +1,4 @@
-namespace VslTasks
+namespace Project.Libraries.VisualTasks
 {
     using Cysharp.Threading.Tasks;
     using System;

@@ -21,7 +21,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    03f10151460ccd847bd2a1fc65732bc0: -3137280198912524867
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:
@@ -222,5 +222,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81c252fe30473684784600f761564b4e, type: 3}
   m_Name: BoxPart26
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  type: 0
+  type: 3
   icon: {fileID: -1422689240, guid: 44556fdd50fc1ea46bf95e2784a819a5, type: 3}

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1153474809575479022}
   - component: {fileID: 1021149670305438790}
   - component: {fileID: 2213382300150647463}
-  - component: {fileID: -1133305020284661199}
   - component: {fileID: 5239729129477412509}
   - component: {fileID: 2409030897737137266}
   m_Layer: 5
@@ -78,18 +77,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &-1133305020284661199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4592945091192740823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71630279f0922fe4598adef507db0892, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIMouseFollower
 --- !u!114 &5239729129477412509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -102,6 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5b4c480b3ef4bb4b9870dd0a3d5706b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VItem
+  _id: 
 --- !u!114 &2409030897737137266
 MonoBehaviour:
   m_ObjectHideFlags: 0

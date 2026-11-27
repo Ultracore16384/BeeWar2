@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class LoadingZone : MonoBehaviour
 {
     [SerializeField] private ItemType loadType;
+    [SerializeField] private UnityEvent OnLoadRight;
+    [SerializeField] private UnityEvent OnLoadNotRight;
 
     private bool active;
     private List<Box> load = new List<Box>();
@@ -34,9 +37,11 @@ public class LoadingZone : MonoBehaviour
     {
         if (!active) return;
 
-        DraggingBox db = collision.GetComponent<DraggingBox>();
-        if (!db) return;
-
-        Add(db.Destroy());
+        if (collision.TryGetComponent<IDragBox>(out IDragBox drag) && drag.TryTake(out Box info))
+        {
+            Add(info);
+            if (loadType == info.data.load) OnLoadRight.Invoke(); 
+            else OnLoadNotRight.Invoke();
+        }
     }
 }

@@ -9,8 +9,13 @@ public enum ItemType
 }
 
 [CreateAssetMenu(fileName = "Item", menuName = "ScriptableObjects/Item")]
-public class Item : ScriptableObject
+public class Item : ScriptableObject, IClampable
 {
     public ItemType type;
     public Sprite icon;
+
+    public bool Clamp()
+    {
+        return false;
+    }
 }

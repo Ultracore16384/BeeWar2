@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3577627261445762137}
   - component: {fileID: 7077048962872448676}
   - component: {fileID: 3594690500291992887}
-  - component: {fileID: -2735825906229436495}
   - component: {fileID: -4170145513368066443}
   m_Layer: 5
   m_Name: Crowbar
@@ -77,18 +76,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &-2735825906229436495
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5126653591345748386}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71630279f0922fe4598adef507db0892, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIMouseFollower
 --- !u!114 &-4170145513368066443
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using UnityEngine;
-using VslTasks;
+using Project.Libraries.VisualTasks;
 
 public class LoadingTruck : MonoBehaviour
 {
@@ -26,12 +26,13 @@ public class LoadingTruck : MonoBehaviour
 
     public int Next()
     {
-        Move();
+        _ = Move();
         return loadingZone.Check();
     }
 
     private async UniTask Move()
     {
+        LevelManager.Instance.SetReason($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", true);
         loadingZone.SetActive(false);
         transform.localScale = new Vector3(1f, 1f, 1f);
         await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SILerp(f), setPos: v => transform.position = v, start, end, 0f, summaryMovesIn * 0.5f, CancellationToken.None);
@@ -39,5 +40,6 @@ public class LoadingTruck : MonoBehaviour
         await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SILerp(f), setPos: v => transform.position = v, end, start, 0f, summaryMovesIn * 0.5f, CancellationToken.None);
         transform.localScale = new Vector3(1f, 1f, 1f);
         loadingZone.SetActive(true);
+        LevelManager.Instance.SetReason($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", false);
     }
 }

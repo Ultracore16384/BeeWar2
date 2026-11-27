@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81c252fe30473684784600f761564b4e, type: 3}
   m_Name: BoxPart12
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  type: 0
+  type: 2
   icon: {fileID: 402937952, guid: 7ead6a6567956ff4abbbbf2e8b226471, type: 3}
 --- !u!213 &7318004530137678759
 Sprite:
@@ -35,7 +35,7 @@ Sprite:
   m_IsPolygon: 0
   m_PackingTag: 
   m_RenderDataKey:
-    00000000000000000000000000000000: 0
+    0ee50ae476781394280e868f43a0f010: 7318004530137678759
   m_AtlasTags: []
   m_SpriteAtlas: {fileID: 0}
   m_RD:

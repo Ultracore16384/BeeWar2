@@ -1,6 +1,6 @@
-namespace Lmbds
+namespace Project.Libraries.Lambdas
 {
-    using UnityEngine;
+    using System;
 
     public static class Lambdas
     {
