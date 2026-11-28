@@ -262,14 +262,14 @@ MonoBehaviour:
   icon: {fileID: 833737300, guid: eba0d1545f383994ca2e6dfe660eeb20, type: 3}
   mass: 1
   boxDown:
-  - massive:
-    - {fileID: 11400000, guid: d1a651739d4d08240ab8c832b5f6f35a, type: 2}
-  - massive:
-    - {fileID: 11400000, guid: 7bcec32b53b901f41a02e257404c6101, type: 2}
-  - massive:
-    - {fileID: 11400000, guid: cc40abbc80dc6a1459e1a3539d2edb7d, type: 2}
   - massive: []
-  boxUp: {fileID: 11400000, guid: d15dfda8b20427049bf2d327e0573cda, type: 2}
-  haveDataList: 0
-  dataListShiftPixels: {x: 0, y: 20}
+  - massive: []
+  - massive:
+    - {fileID: 11400000, guid: db4d6d6effdaf954da459ea4acac423f, type: 2}
+    - {fileID: 11400000, guid: 673b1d62575f801448186e289b9ab85f, type: 2}
+    - {fileID: 11400000, guid: 7f291f7e33deed94a8a049d7aaaa2870, type: 2}
+    - {fileID: 11400000, guid: 73f4621cb76cbae4c9230e9332fb359e, type: 2}
+  - massive:
+    - {fileID: 11400000, guid: d25f92a7835c854498e1331154a5473e, type: 2}
+  boxUp: {fileID: 11400000, guid: 8847340ad56192d4f813aad5d697e563, type: 2}
   military: 1

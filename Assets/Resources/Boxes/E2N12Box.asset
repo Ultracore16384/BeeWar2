@@ -53,10 +53,14 @@ MonoBehaviour:
     shift: {x: 1, y: 0}
   icon: {fileID: 1626976222, guid: eba0d1545f383994ca2e6dfe660eeb20, type: 3}
   mass: 2
-  boxDown: []
-  boxUp: {fileID: 11400000, guid: f77f9117ba629794cb4d3ae7bd3b4e2a, type: 2}
-  haveDataList: 0
-  dataListShiftPixels: {x: 0, y: 20}
+  boxDown:
+  - massive: []
+  - massive: []
+  - massive:
+    - {fileID: 11400000, guid: ae7f57bfbd51d1b41a039597893c1cd9, type: 2}
+  - massive:
+    - {fileID: 11400000, guid: cedaf0e031fae8846b8842165e294529, type: 2}
+  boxUp: {fileID: 11400000, guid: 893b1e01d2555844085abd50773095be, type: 2}
   military: 1
 --- !u!213 &198384608410222120
 Sprite:

@@ -18,16 +18,17 @@ MonoBehaviour:
   icon: {fileID: 2110352869, guid: eba0d1545f383994ca2e6dfe660eeb20, type: 3}
   mass: 1
   boxDown:
-  - massive:
-    - {fileID: 11400000, guid: d1a651739d4d08240ab8c832b5f6f35a, type: 2}
-  - massive:
-    - {fileID: 11400000, guid: 7bcec32b53b901f41a02e257404c6101, type: 2}
-  - massive:
-    - {fileID: 11400000, guid: cc40abbc80dc6a1459e1a3539d2edb7d, type: 2}
   - massive: []
-  boxUp: {fileID: 11400000, guid: d15dfda8b20427049bf2d327e0573cda, type: 2}
-  haveDataList: 0
-  dataListShiftPixels: {x: 0, y: 20}
+  - massive: []
+  - massive:
+    - {fileID: 11400000, guid: 65cf1d58740f0cb49bfb95bdc29e0b0e, type: 2}
+    - {fileID: 11400000, guid: 72e12914cca5ffb4886e271f212bc7b8, type: 2}
+    - {fileID: 11400000, guid: 0ee50ae476781394280e868f43a0f010, type: 2}
+    - {fileID: 11400000, guid: dff63b119b4aa9c4f97dada74a118d61, type: 2}
+    - {fileID: 11400000, guid: dff63b119b4aa9c4f97dada74a118d61, type: 2}
+  - massive:
+    - {fileID: 11400000, guid: 05c8d21d80bcd0c47a4fb74fbb6a6a64, type: 2}
+  boxUp: {fileID: 11400000, guid: 53a116d3fed4f484fb3879372f4b7517, type: 2}
   military: 1
 --- !u!213 &2735895178009818614
 Sprite:

@@ -19,12 +19,12 @@ MonoBehaviour:
   mass: 1
   boxDown:
   - massive:
-    - {fileID: 11400000, guid: d1a651739d4d08240ab8c832b5f6f35a, type: 2}
+    - {fileID: 11400000, guid: cc40abbc80dc6a1459e1a3539d2edb7d, type: 2}
   - massive:
     - {fileID: 11400000, guid: 7bcec32b53b901f41a02e257404c6101, type: 2}
-  - massive:
-    - {fileID: 11400000, guid: cc40abbc80dc6a1459e1a3539d2edb7d, type: 2}
   - massive: []
+  - massive:
+    - {fileID: 11400000, guid: d1a651739d4d08240ab8c832b5f6f35a, type: 2}
   boxUp: {fileID: 11400000, guid: d15dfda8b20427049bf2d327e0573cda, type: 2}
   military: 0
 --- !u!213 &3721945501473963895

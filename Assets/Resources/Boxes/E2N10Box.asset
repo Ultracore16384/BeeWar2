@@ -507,8 +507,12 @@ MonoBehaviour:
     shift: {x: 1, y: 0}
   icon: {fileID: 1822141479, guid: eba0d1545f383994ca2e6dfe660eeb20, type: 3}
   mass: 2
-  boxDown: []
-  boxUp: {fileID: 11400000, guid: f77f9117ba629794cb4d3ae7bd3b4e2a, type: 2}
-  haveDataList: 1
-  dataListShiftPixels: {x: 0, y: 20}
-  military: 0
+  boxDown:
+  - massive: []
+  - massive: []
+  - massive:
+    - {fileID: 11400000, guid: f1eab74295a10fd4785dd3e1b66e3156, type: 2}
+  - massive:
+    - {fileID: 11400000, guid: f68d90e7e9fd11a4aaa40aca3ee87946, type: 2}
+  boxUp: {fileID: 11400000, guid: a4c57ad3a50c5fb4a95c673ede95f343, type: 2}
+  military: 1
