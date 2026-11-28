@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using Project.Libraries.Lambdas;
 
 [System.Serializable]
 public struct Cargo : IClampable
@@ -14,13 +15,24 @@ public struct Cargo : IClampable
     {
         bool changed = false;
         int enumElementCount = Enum.GetValues(typeof(ItemType)).Length;
+
         if (loadTypeCount == null || loadTypeCount.Length != enumElementCount)
         {
             loadTypeCount = new int[enumElementCount];
-            for (int i = 0; i < enumElementCount; i++) loadTypeCount[i] = 0;
+            loadTypeCount[0] = 1;
             return true;
         }
-        for (int i = 0; i < loadTypeCount.Length; i++) changed |= TClamps.ClampIntMin(ref loadTypeCount[i], 0);
+
+        for (int i = 0; i < loadTypeCount.Length; i++)
+        {
+            changed |= TClamps.ClampIntMin(ref loadTypeCount[i], 0);
+        }
+
+        if (loadTypeCount.Sum() == 0)
+        {
+            loadTypeCount[0] = 1;
+            return true;
+        }
 
         return changed;
     }
@@ -48,6 +60,7 @@ public class Day : ScriptableObject, IClampable
     public Cargo[] cargos;
     public DayNews[] beginOfDayNews;
     public string[] possibleFlags;
+    public float levelMaxTime;
     public float boxLetterDamagedProbability;
 
     private void OnValidate()
@@ -55,13 +68,14 @@ public class Day : ScriptableObject, IClampable
         if (Clamp())
         {
             EditorUtility.SetDirty(this);
-            Debug.LogWarning($"Экземпляр Day ({this.name}) был изменен с недопустимыми параметрами! Выполнено зажатие значений.");
+            Debug.LogError($"Экземпляр Day ({this.name}) был изменен с недопустимыми параметрами! Выполнено зажатие значений.");
         }
     }
     
     public IGameEvent[] dailyEvents()
-    {
+    { 
         Clamp();
+        if (dailyEventsInput == null) return null;
         IGameEvent[] result = new IGameEvent[dailyEventsInput.Length];
         for (int i = 0; i < result.Length; i++) result[i] = (IGameEvent)dailyEventsInput[i].configured;
         return result;
@@ -69,27 +83,31 @@ public class Day : ScriptableObject, IClampable
 
     public bool Clamp()
     {
-        bool[] Try = new bool[] { TClamps.RecreateWithClampIfEmpty(ref cargos), TClamps.RecreateWithClampIfEmpty(ref beginOfDayNews), TClamps.RecreateWithClampIfEmpty(ref dailyLearn), TClamps.ClampFloat(ref boxLetterDamagedProbability, 0f, 1f) };
-        List<IRealizationSerializable> temp = new List<IRealizationSerializable>();
-        foreach (IRealizationSerializable service in dailyEventsInput)
+        bool[] Try = new bool[] { TClamps.RecreateWithClampIfEmpty(ref cargos), TClamps.RecreateWithClampIfEmpty(ref beginOfDayNews), TClamps.ClampFloat(ref boxLetterDamagedProbability, 0f, 1f), TClamps.ClampFloatMin(ref levelMaxTime, 0f), false };
+        if (dailyEventsInput != null)
         {
-            Type type = Type.GetType(service.type);
+            List<IRealizationSerializable> temp = new List<IRealizationSerializable>();
+            foreach (IRealizationSerializable Event in dailyEventsInput)
+            {
+                Type type = Type.GetType(Event.type);
 
-            IRealizationSerializable toAdd = service;
-            if (type == null || !typeof(IGameEvent).IsAssignableFrom(type))
-            {
-                toAdd.type = Plug;
-                toAdd.configured = Activator.CreateInstance(Type.GetType(Plug));
+                IRealizationSerializable toAdd = Event;
+                if (type == null || !typeof(IGameEvent).IsAssignableFrom(type))
+                {
+                    toAdd.type = Plug;
+                    toAdd.configured = Activator.CreateInstance(Type.GetType(Plug));
+                }
+                else
+                {
+                    if (Event.configured == null || Event.configured.GetType() != type) toAdd.configured = Activator.CreateInstance(type);
+                }
+                temp.Add(toAdd);
             }
-            else
-            {
-                if (service.configured == null || service.configured.GetType() != type) toAdd.configured = Activator.CreateInstance(type);
-            }
-            temp.Add(toAdd);
+            int oldLen = dailyEventsInput.Length;
+            dailyEventsInput = temp.ToArray();
+            Try[Try.Length - 1] = oldLen != dailyEventsInput.Length;
         }
-        int oldLen = dailyEventsInput.Length;
-        dailyEventsInput = temp.ToArray();
 
-        return Try.Any(b => b) || oldLen != dailyEventsInput.Length;
+        return Try.Any(b => b);
     }
 }

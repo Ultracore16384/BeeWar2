@@ -1,13 +1,24 @@
+using Project.Libraries.TClamps;
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
-public struct IRealizationSerializable
+public struct IRealizationSerializable : IClampable
 {
     [Delayed][SerializeField] public string type;
     [SerializeReference] public object configured;
+
+    public bool Clamp()
+    {
+        if (type == null)
+        {
+            type = "";
+            return true;
+        }
+        return false;
+    }
 }
 
 [CreateAssetMenu(fileName = "ServicesConfig", menuName = "Config/ServicesConfig")]
@@ -24,9 +35,11 @@ public class ServicesConfig : ScriptableObject, IClampable
 
     public bool Clamp()
     {
+        bool bl = TClamps.RecreateWithClampIfEmpty(ref ServicesToLoad);
         List<IRealizationSerializable> temp = new List<IRealizationSerializable>();
         foreach (IRealizationSerializable service in ServicesToLoad)
         {
+            service.Clamp();
             Type type = Type.GetType(service.type);
 
             IRealizationSerializable toAdd = service;
@@ -44,7 +57,7 @@ public class ServicesConfig : ScriptableObject, IClampable
         int oldLen = ServicesToLoad.Length;
         ServicesToLoad = temp.ToArray();
 
-        return oldLen != ServicesToLoad.Length;
+        return bl || oldLen != ServicesToLoad.Length;
     }
 
     public IService[] Get()

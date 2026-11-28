@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
@@ -70,6 +71,7 @@ public class Days : IDaysService
     
     public bool flag(string id)
     {
+        if (!loreFlags.ContainsKey(id)) return false;
         return loreFlags[id];
     }
 
@@ -85,6 +87,8 @@ public class Days : IDaysService
 
     public float dailyProb() => days[currentDay].boxLetterDamagedProbability;
 
+    public float dayMaxTime() => days[currentDay].levelMaxTime;
+
     public void Init(object[] toInject)
     {
         days = Resources.LoadAll<Day>("Days");
@@ -95,6 +99,7 @@ public class Days : IDaysService
 
     public void AddDay(DayResults results)
     {
+        if (results == null) return;
         foreach (string f in days[currentDay].possibleFlags) loreFlags.Add(f, false);
         foreach (string flag in results.flagsTrueForDay) loreFlags[flag] = true;
         currentDay++;

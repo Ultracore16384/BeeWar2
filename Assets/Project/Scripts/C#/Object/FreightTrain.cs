@@ -1,9 +1,10 @@
+using Project.Libraries.TClamps;
+using Project.Libraries.VisualTasks;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using Project.Libraries.VisualTasks;
 
-public class FreightTrain : MonoBehaviour
+public class FreightTrain : MonoBehaviour, IClampable
 {
     [SerializeField] private GameObject cargo;
     [SerializeField] private Vector2 shift;
@@ -14,6 +15,8 @@ public class FreightTrain : MonoBehaviour
     private BoxGrid _whereLoadBoxes;
     private Cargo[] _cargos;
     private int _i = 0;
+
+    private bool _moving = false;
 
     private void Awake()
     {
@@ -50,5 +53,15 @@ public class FreightTrain : MonoBehaviour
         _whereLoadBoxes.AddBoxes(toAdd.ToArray());
         _i++;
         LevelManager.Instance.SetReason("TrainMoves", false);
+    }
+
+    private void OnValidate()
+    {
+        if (Clamp()) Debug.LogError($"[FreightTrain] Unacceptable input. Clamping.");
+    }
+
+    public bool Clamp()
+    {
+        return TClamps.ClampFloatMin(ref moveIn, 0f);
     }
 }

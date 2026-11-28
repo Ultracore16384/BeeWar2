@@ -105,9 +105,4 @@ public class ServicesEntry : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
     }
-
-    private void OnDisable()
-    {
-        Services.Clear();
-    }
 }

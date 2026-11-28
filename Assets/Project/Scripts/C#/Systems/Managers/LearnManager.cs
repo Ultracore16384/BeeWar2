@@ -62,6 +62,7 @@ public class LearnManager : MonoBehaviour, IClampable
 
     public void Learn(LearnIteration[] learn)
     {
+        if (learn == null || learn.Length == 0) return;
         Dialogue[] toAdd = new Dialogue[learn.Length]; 
         for (int i = 0; i < learn.Length; i++)
         {

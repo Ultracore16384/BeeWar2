@@ -2,8 +2,9 @@ using Cysharp.Threading.Tasks;
 using System.Threading;
 using UnityEngine;
 using Project.Libraries.VisualTasks;
+using Project.Libraries.TClamps;
 
-public class LoadingTruck : MonoBehaviour
+public class LoadingTruck : MonoBehaviour, IClampable
 {
     [SerializeField] private LoadingZone loadingZone;
 
@@ -41,5 +42,15 @@ public class LoadingTruck : MonoBehaviour
         transform.localScale = new Vector3(1f, 1f, 1f);
         loadingZone.SetActive(true);
         LevelManager.Instance.SetReason($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", false);
+    }
+
+    private void OnValidate()
+    {
+        if (Clamp()) Debug.LogError($"[LoadingTruck] Unacceptable input. Clamping.");
+    }
+
+    public bool Clamp()
+    {
+        return TClamps.ClampFloatMin(ref summaryMovesIn, 0f);
     }
 }

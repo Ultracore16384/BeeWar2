@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03ed546817319d343bd70a133d63cdc9, type: 3}
   m_Name: 3August
   m_EditorClassIdentifier: Assembly-CSharp::Day
-  dailyLearn:
-  - text:
-    - 
-    needsFlag: None
+  dailyEventsInput: []
+  dailyLearn: []
   cargos:
-  - loadTypeCount: 00000000000000000000000000000000
+  - loadTypeCount: 01000000000000000000000000000000
   beginOfDayNews:
   - news: 
     requement:
       flags: []
   possibleFlags: []
+  levelMaxTime: 300
   boxLetterDamagedProbability: 0.001
+  references:
+    version: 2
+    RefIds: []

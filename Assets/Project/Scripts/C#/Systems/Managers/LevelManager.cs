@@ -32,6 +32,9 @@ public class LevelManager : MonoBehaviour, IClampable
     [Header("Эвенты")]
     [SerializeField] private UnityEvent nextCargo;
 
+    [Header("Визуально")]
+    [SerializeField] private float fadeT;
+
     private Telephone telephone;
     private FreightTrain freightTrain;
     private LoadingTruck[] trucks;
@@ -47,12 +50,12 @@ public class LevelManager : MonoBehaviour, IClampable
 
     void OnValidate()
     {
-        if (Clamp()) Debug.LogWarning("[LevelManager] Have unacceptable parameters in Inspector!");
+        if (Clamp()) Debug.LogError("[LevelManager] Have unacceptable parameters in Inspector!");
     }
 
     public bool Clamp()
     {
-        bool[] Try = new bool[] { TClamps.ClampIntMin(ref minMistakesForCall, 1) };
+        bool[] Try = new bool[] { TClamps.ClampIntMin(ref minMistakesForCall, 1), TClamps.ClampFloatMin(ref fadeT, 0f) };
         return Try.Any(b => b);
     }
 
@@ -91,7 +94,7 @@ public class LevelManager : MonoBehaviour, IClampable
 
         if (_iteration >= Services.daysService.getCargos().Length)
         {
-            End(new DayResults(summaryBoxesToday, todayRight, 300f, Time.time, todayFlags.ToArray()));
+            End(new DayResults(summaryBoxesToday, todayRight, Services.daysService.dayMaxTime(), Time.time, todayFlags.ToArray()));
             return;
         }
 
@@ -113,9 +116,9 @@ public class LevelManager : MonoBehaviour, IClampable
         if (!debug)
         {
             newsText.text = Services.daysService.getNews();
-            await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => newsPanel.alpha = v, true, 0.5f, CancellationToken.None);
+            await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => newsPanel.alpha = v, true, fadeT, CancellationToken.None);
             await UniTask.WaitForSeconds(10f);
-            await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => newsPanel.alpha = v, false, 0.5f, CancellationToken.None);
+            await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => newsPanel.alpha = v, false, fadeT, CancellationToken.None);
             LearnManager.Instance.Learn(Services.daysService.getTodayLearn());
         }
         run = false;
@@ -125,12 +128,12 @@ public class LevelManager : MonoBehaviour, IClampable
     {
         run = true;
         Services.daysService.AddDay(results);
-        rightDirectedProcentText.text = $"Ящиков отправлено правильно: {(int)(results.rightDirectedBoxes / (float)results.summaryBoxes * 100)}%";
+        rightDirectedProcentText.text = $"Ящиков отправлено правильно: {(int)(results.rightDirectedBoxes / (float)Mathf.Max(1, results.summaryBoxes) * 100)}%";
         beatedInTimeText.text = $"Пройдено за: {(int)(results.beatInTime / 60f)}/{(int)(results.maxTime / 60f)} минут.";
         verdictText.text = results.rightDirectedBoxes == results.summaryBoxes? new string("Вы хорошо справились со своей работой, продолжайте в том же духе") : new string("В этот раз начальство закрывает глаза на ваши ошибки...");
-        await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => dayResultsPanel.alpha = v, true, 0.5f, CancellationToken.None);
+        await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => dayResultsPanel.alpha = v, true, fadeT, CancellationToken.None);
         await UniTask.WaitForSeconds(10f);
-        await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => dayResultsPanel.alpha = v, false, 0.5f, CancellationToken.None);
+        await VisualTasks.LerpAlpha(f => VisualTasks.SLerp(f), setValue: v => dayResultsPanel.alpha = v, false, fadeT, CancellationToken.None);
         SceneManager.LoadScene("Game");
     }
 

@@ -29,6 +29,6 @@ public class VItem : MonoBehaviour
         _RTMain.localScale = new Vector3(factSize.x, factSize.y, 1f);
         _RTMain.localRotation = Quaternion.Euler(0, 0, zRotationTo);
 
-        GetComponent<Image>().sprite = item.icon;
+        GetComponent<Image>().sprite = Services.instancesSerivce.Default(item.icon);
     }
 }
