@@ -15,7 +15,7 @@ public struct LearnIteration : IClampable
     public bool Clamp()
     {
         bool changed = false;
-        changed |= TClamps.RecreateIfEmpty(ref text);
+        //changed |= TClamps.RecreateIfEmpty(ref text);
         if (needsFlag == null)
         {
             needsFlag = "None";
@@ -62,7 +62,7 @@ public class LearnManager : MonoBehaviour, IClampable
 
     public void Learn(LearnIteration[] learn)
     {
-        if (learn == null || learn.Length == 0) return;
+        //if (learn == null || learn.Length == 0) return;
         Dialogue[] toAdd = new Dialogue[learn.Length]; 
         for (int i = 0; i < learn.Length; i++)
         {

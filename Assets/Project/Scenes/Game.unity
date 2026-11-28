@@ -4890,7 +4890,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 015c653d5adbd45498c4e0676c1e1cb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  debug: 1
+  debug: 0
   newsPanel: {fileID: 526885726}
   newsText: {fileID: 238930453}
   dayResultsPanel: {fileID: 1080515398}
@@ -4925,7 +4925,7 @@ MonoBehaviour:
           m_StringArgument: Next
           m_BoolArgument: 0
         m_CallState: 2
-  fadeT: 0.5
+  fadeT: 0.001
 --- !u!4 &492158756
 Transform:
   m_ObjectHideFlags: 0
@@ -7458,9 +7458,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec3a2fea60801634283eb474c0f94b6d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueSystem
-  fadeT: 0.001
-  WaitForSkipMax: 0.001
-  speed: 0.001
+  fadeT: 1
+  WaitForSkipMax: 10
+  speed: 20
   dialoguePanel: {fileID: 1130162180}
   dialogueText: {fileID: 1163194028}
 --- !u!4 &871985663
