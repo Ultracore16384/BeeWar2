@@ -103,6 +103,14 @@ public class BoxGenerator : IBoxGeneratorService
                $"НАЗНАЧЕНИЕ - {Purpose(itemType)}\n";
     }
 
+    public Box[] Generate(MapBox[] mapBoxes, ItemType loadedWith)
+    {
+        Box[] result = new Box[mapBoxes.Length];
+        for (int i = 0; i < result.Length; i++) result[i] = new Box(mapBoxes[i], new BoxData((Project.Libraries.Random.Random.BoolStates(_daysService.dailyProb()) ? "" : GenerateLetter(loadedWith)), loadedWith));
+
+        return result;
+    }
+
     public Box[] Generate(ItemType withItem, int count)
     {
         Box[] result = new Box[count];

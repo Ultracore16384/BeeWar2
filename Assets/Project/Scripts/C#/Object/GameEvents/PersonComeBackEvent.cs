@@ -16,7 +16,7 @@ public class PersonComeBackEvent : IGameEvent, IClampable
     [SerializeField] private Vector2[] _moves;
     [SerializeField] private float _speed;
     [SerializeField] private float summaryT;
-    [SerializeField] private ItemType whatTheyNeed;
+    [SerializeField] private string whatTheyNeed;
     [SerializeField] private int comeCount;
 
     [SerializeField] private int howLessToPersistentEnd;
@@ -38,6 +38,7 @@ public class PersonComeBackEvent : IGameEvent, IClampable
         GameObject person = GameObject.Instantiate(personPrefab, _moves[0], Quaternion.identity);
         personTransform = person.transform;
         personLogic = person.GetComponent<EventPerson>();
+        personLogic.Init(whatTheyNeed);
 
         float startTime = Time.time;
         List<string> flagResult = new List<string>();

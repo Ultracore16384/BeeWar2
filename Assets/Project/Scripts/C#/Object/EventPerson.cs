@@ -5,7 +5,7 @@ public class EventPerson : MonoBehaviour
 {
     private Animator _animator;
 
-    private ItemType _checkFor;
+    private string _checkFor;
     private bool _gotIt = false;
 
     private void OnEnable()
@@ -22,14 +22,14 @@ public class EventPerson : MonoBehaviour
     {
         if (_gotIt) return;
 
-        if (ViewManager.Instance.isItem(out VItem vitem) && vitem.item.type == _checkFor && ViewManager.Instance.TryRemove(out GameObject obj))
+        if (ViewManager.Instance.isItem(out VItem vitem) && vitem.item.name == _checkFor && ViewManager.Instance.TryRemove(out GameObject obj))
         {
             _gotIt = true;
             Destroy(obj);
         }
     }
 
-    public void Init(ItemType checkFor)
+    public void Init(string checkFor)
     {
         this._checkFor = checkFor;
     }

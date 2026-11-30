@@ -92,6 +92,8 @@ public class Days : IDaysService
         return days[currentDay].dailyEvents();
     }
 
+    public MapBox[] anySituationFirstCargoLoadedWith() => days[currentDay].boxesNeedInFirstCargo;
+    public Item[] startItems() => days[currentDay].startItems;
     public bool IsLastDay() => currentDay == days.Length - 1;
     public float maxMistakeProcent() => days[currentDay].maxMistakesProcent;
     public float dailyProb() => days[currentDay].boxLetterDamagedProbability;

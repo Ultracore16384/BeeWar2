@@ -16,8 +16,6 @@ public class FreightTrain : MonoBehaviour, IClampable
     private Cargo[] _cargos;
     private int _i = 0;
 
-    private bool _moving = false;
-
     private void Awake()
     {
         startPos = transform.position;
@@ -33,6 +31,8 @@ public class FreightTrain : MonoBehaviour, IClampable
             Instantiate(cargo, transform.position + (Vector3)pos, Quaternion.identity, transform);
             pos -= shift;
         }
+        MapBox[] onStart = Services.daysService.anySituationFirstCargoLoadedWith();
+        if (onStart != null && onStart.Length > 0) _whereLoadBoxes.AddBoxes(Services.BoxGeneratorService.Generate(onStart, ItemType.Military));
     }
 
     private Vector2 getPositionWithI(int i)

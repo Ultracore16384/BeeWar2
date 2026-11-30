@@ -515,5 +515,5 @@ MonoBehaviour:
   - massive: []
   - massive:
     - {fileID: 11400000, guid: 3e7906eb39a5f714cacc36f8bb29d191, type: 2}
-  boxUp: {fileID: 11400000, guid: f77f9117ba629794cb4d3ae7bd3b4e2a, type: 2}
+  boxUp: {fileID: 11400000, guid: c30d6793eb7435549b40286b6875d5d5, type: 2}
   military: 0

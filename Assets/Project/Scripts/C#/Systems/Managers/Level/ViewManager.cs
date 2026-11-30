@@ -55,8 +55,14 @@ public class ViewManager : MonoBehaviour
             GameObject instantiated = Instantiate(Instruments[i], itemsParent.transform);
             left.AddToStack(instantiated);
         }
-    }
 
+        foreach (Item item in Services.daysService.startItems())
+        {
+            GameObject instantiated = InstantiateItem(item, Vector2.zero).gameObject;
+            left.AddToStack(instantiated);
+        }
+    }
+    
     private void Update()
     {
         if (pickedSomeThing())
@@ -120,7 +126,7 @@ public class ViewManager : MonoBehaviour
 
     public async void TryClose()
     {
-        if (!isActive() || run) return;
+        if (!isActive() || run || pickedSomeThing()) return;
 
         for (int i = 0; i < itemsParent.transform.childCount; i++)
         {
@@ -130,23 +136,24 @@ public class ViewManager : MonoBehaviour
             left.AddToStack(obj);
         }
         if (isBoxBuilded()) fromGrid.AddBoxes(new Box[] { curBox });
+        curBox = null;
         await closeView();
     }
 
     public bool TryBrokeBox()
     {
-        if (!isBoxBuilded()) return false;
+        if (!isBoxBuilded() || curBox == null || !isBoxBuilded()) return false;
 
         boxImg.gameObject.SetActive(false);
-        curBox = null;
         InstantiateItem(curBox.onMap.boxDown[(int)curBox.data.load].massive[0], boxImg.position);
         InstantiateItem(curBox.onMap.boxUp, boxImg.position);
+        curBox = null;
         return true;
     }
 
     private void BuildBox(Box box)
     {
-        if (box == null) return;
+        if (curBox != null || box == null) return;
         curBox = box;
         boxImg.gameObject.SetActive(true);
         boxImgImage.sprite = box.onMap.icon;

@@ -14,7 +14,7 @@ public class PersonEvent : IGameEvent, IClampable
     [SerializeField] private GameObject personPrefab;
     [SerializeField] private Vector2[] _moves;
     [SerializeField] private float waitingT;
-    [SerializeField] private ItemType whatTheyNeed;
+    [SerializeField] private string whatTheyNeed;
     [SerializeField] private float _speed;
     [SerializeField] private bool endPersistentIfSuccess;
     [SerializeField] private string ifSuccess;
@@ -37,9 +37,10 @@ public class PersonEvent : IGameEvent, IClampable
 
     private async UniTask<(string[], bool)> Life()
     {
-        GameObject person = GameObject.Instantiate(personPrefab, _moves[0], Quaternion.identity);
+        GameObject person = GameObject.Instantiate(personPrefab, _moves[0], Quaternion.identity);        
         personTransform = person.transform;
         personLogic = person.GetComponent<EventPerson>();
+        personLogic.Init(whatTheyNeed);
         await Move(_moves);
         DialogueManager.Instance.AddToQueuePersistent(new Dialogue[] { new Dialogue(phrases, null) });
         int winner = await UniTask.WhenAny(UniTask.WaitForSeconds(waitingT), personLogic.WaitForSuccess());

@@ -61,7 +61,7 @@ MonoBehaviour:
   - massive: []
   - massive:
     - {fileID: 11400000, guid: 3e7906eb39a5f714cacc36f8bb29d191, type: 2}
-  boxUp: {fileID: 11400000, guid: f77f9117ba629794cb4d3ae7bd3b4e2a, type: 2}
+  boxUp: {fileID: 11400000, guid: 5894862ba6345f74d8924674f576dc25, type: 2}
   military: 0
 --- !u!213 &239321882782198210
 Sprite:

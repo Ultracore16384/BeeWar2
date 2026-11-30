@@ -62,6 +62,7 @@ public class DialogueManager : MonoBehaviour, IClampable
         if (_speaks || queue.Count == 0) return;
 
         _speaks = true;
+        LevelManager.Instance.SetReason("Dialogue", true);
 
         dialogueText.text = "";
         Dialogue toSpeak = queue.First();
@@ -80,6 +81,8 @@ public class DialogueManager : MonoBehaviour, IClampable
         await Fade(false);
 
         _speaks = false;
+        LevelManager.Instance.SetReason("Dialogue", false);
+
         _ = Speak();
     }
 

@@ -85,30 +85,30 @@ public class UIHolder : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        switch (eventData.button)
+        if (!TryPick()) TryTake();
+    }
+
+    private bool TryPick()
+    {
+        if (_hovered && ViewManager.Instance.TryRemove(out GameObject picked))
         {
-            case PointerEventData.InputButton.Right:
-                TryPick();
-                break;
-            case PointerEventData.InputButton.Left:
-                TryTake();
-                break;
-            case PointerEventData.InputButton.Middle:
-                break;
+            AddToStack(picked);
+            return true;
         }
+        return false;
     }
 
-    private void TryPick()
+    private bool TryTake()
     {
-        if (_hovered && ViewManager.Instance.TryRemove(out GameObject picked)) AddToStack(picked);
-    }
-
-    private void TryTake()
-    {
-        if (_cards.Count == 0 || !_hovered) return;
+        if (_cards.Count == 0 || !_hovered) return false;
 
         int c = Choosed;
-        if (c > -1 && c < Count && ViewManager.Instance.TryChoose(_saved[c])) Take(c);
+        if (c > -1 && c < Count && ViewManager.Instance.TryChoose(_saved[c]))
+        {
+            Take(c);
+            return true;
+        }
+        return false;
     }
 
     private void Take(int i)

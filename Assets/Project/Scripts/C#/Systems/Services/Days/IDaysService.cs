@@ -8,6 +8,8 @@ public interface IDaysService : IService
     public float dailyProb();
     public float dayMaxTime();
     public float maxMistakeProcent();
+    public MapBox[] anySituationFirstCargoLoadedWith();
+    public Item[] startItems();
     public LearnIteration[] getTodayLearn();
     public IGameEvent[] getTodayEvents();
     public void AddDay(DayResults dayResults);

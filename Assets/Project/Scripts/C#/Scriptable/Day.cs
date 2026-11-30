@@ -59,6 +59,8 @@ public class Day : ScriptableObject, IClampable
     public LearnIteration[] dailyLearn;
     public Cargo[] cargos;
     public DayNews[] beginOfDayNews;
+    public Item[] startItems;
+    public MapBox[] boxesNeedInFirstCargo;
     public string[] possibleFlags;
     public float levelMaxTime;
     public float maxMistakesProcent;

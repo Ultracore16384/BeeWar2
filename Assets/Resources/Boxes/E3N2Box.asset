@@ -97,7 +97,7 @@ MonoBehaviour:
   - massive: []
   - massive:
     - {fileID: 11400000, guid: a06583fa932e2914ca2cc3ed7c54a95b, type: 2}
-  boxUp: {fileID: 11400000, guid: f77f9117ba629794cb4d3ae7bd3b4e2a, type: 2}
+  boxUp: {fileID: 11400000, guid: d9c1f8316440fbe4fa039fc05018c938, type: 2}
   military: 0
 --- !u!114 &6698107378585600715
 MonoBehaviour:
