@@ -170,6 +170,7 @@ public class UIHolder : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             {
                 targetAngle = hoverAngle;
                 targetPos += hoverOffset;
+                _cards[i].image.transform.SetAsLastSibling();
             }
 
             card.angle = Mathf.LerpAngle(card.angle, targetAngle, Time.deltaTime * hoverLerpSpeed);

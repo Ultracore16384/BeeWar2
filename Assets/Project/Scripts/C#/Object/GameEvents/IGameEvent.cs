@@ -3,6 +3,6 @@ using UnityEngine;
 
 public interface IGameEvent : IClampable
 {
-    public UniTask<string> Do();
+    public UniTask<(string[], bool)> Do();
     public int WhenCargo();
 }

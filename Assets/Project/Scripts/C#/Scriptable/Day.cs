@@ -61,13 +61,13 @@ public class Day : ScriptableObject, IClampable
     public DayNews[] beginOfDayNews;
     public string[] possibleFlags;
     public float levelMaxTime;
+    public float maxMistakesProcent;
     public float boxLetterDamagedProbability;
 
     private void OnValidate()
     {
         if (Clamp())
         {
-            EditorUtility.SetDirty(this);
             Debug.LogError($"Экземпляр Day ({this.name}) был изменен с недопустимыми параметрами! Выполнено зажатие значений.");
         }
     }
@@ -83,7 +83,7 @@ public class Day : ScriptableObject, IClampable
 
     public bool Clamp()
     {
-        bool[] Try = new bool[] { TClamps.RecreateWithClampIfEmpty(ref cargos), TClamps.RecreateWithClampIfEmpty(ref beginOfDayNews), TClamps.ClampFloat(ref boxLetterDamagedProbability, 0f, 1f), TClamps.ClampFloatMin(ref levelMaxTime, 0f), false };
+        bool[] Try = new bool[] { TClamps.RecreateWithClampIfEmpty(ref cargos), TClamps.RecreateWithClampIfEmpty(ref beginOfDayNews), TClamps.ClampFloat(ref boxLetterDamagedProbability, 0f, 1f), TClamps.ClampFloatMin(ref levelMaxTime, 0f), TClamps.ClampFloat(ref maxMistakesProcent, 0f, 1f), false };
         if (dailyEventsInput != null)
         {
             List<IRealizationSerializable> temp = new List<IRealizationSerializable>();

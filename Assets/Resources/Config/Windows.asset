@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16f82cf007350564893934fca26af12a, type: 3}
+  m_Name: Windows
+  m_EditorClassIdentifier: Assembly-CSharp::ServicesConfig
+  ServicesToLoad:
+  - type: DefaultInstances
+    configured:
+      rid: 8655670595184230570
+  - type: Days
+    configured:
+      rid: 8655670595184230573
+  - type: BoxGenerator
+    configured:
+      rid: 8655670595184230574
+  - type: SceneTransition
+    configured:
+      rid: 8655670681749160005
+  - type: EndingService
+    configured:
+      rid: 8655670681749160006
+  references:
+    version: 2
+    RefIds:
+    - rid: 8655670595184230570
+      type: {class: DefaultInstances, ns: , asm: Assembly-CSharp}
+      data:
+        ResourcesToInstances: DefaultInstances
+        toRegister:
+        - UnityEngine.Sprite, UnityEngine.CoreModule
+        - UnityEngine.Tilemaps.Tile, UnityEngine.TilemapModule
+    - rid: 8655670595184230573
+      type: {class: Days, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8655670595184230574
+      type: {class: BoxGenerator, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8655670681749160005
+      type: {class: SceneTransition, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8655670681749160006
+      type: {class: EndingService, ns: , asm: Assembly-CSharp}
+      data:
+        Default: {fileID: 11400000, guid: ef8f1efd12a4dcc4fbba1ad4f0e03f3a, type: 2}
+        ResourcesToEndings: Endings

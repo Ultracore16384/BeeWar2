@@ -13,6 +13,7 @@ public class LoadingTruck : MonoBehaviour, IClampable
 
     private Vector2 start;
     private Vector2 end;
+    private Animator _animator;
 
     private void Awake()
     {
@@ -23,6 +24,7 @@ public class LoadingTruck : MonoBehaviour, IClampable
     private void Start()
     {
         if (!loadingZone) loadingZone = GetComponentInChildren<LoadingZone>();
+        _animator = GetComponent<Animator>();
     }
 
     public int Next()
@@ -34,6 +36,7 @@ public class LoadingTruck : MonoBehaviour, IClampable
     private async UniTask Move()
     {
         LevelManager.Instance.SetReason($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", true);
+        _animator.SetBool("Moving", true);
         loadingZone.SetActive(false);
         transform.localScale = new Vector3(1f, 1f, 1f);
         await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SILerp(f), setPos: v => transform.position = v, start, end, 0f, summaryMovesIn * 0.5f, CancellationToken.None);
@@ -42,6 +45,7 @@ public class LoadingTruck : MonoBehaviour, IClampable
         transform.localScale = new Vector3(1f, 1f, 1f);
         loadingZone.SetActive(true);
         LevelManager.Instance.SetReason($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", false);
+        _animator.SetBool("Moving", false);
     }
 
     private void OnValidate()

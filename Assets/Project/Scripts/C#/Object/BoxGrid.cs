@@ -222,19 +222,6 @@ public class BoxGrid : MonoBehaviour
         _structGrid = new StructGrid(boxes, possiblePositions.ToArray());
     }
 
-    private void Update()
-    {
-        Vector2Int pos = _structGrid.WorldToMap(ScreenMath.worldMousePos());
-        if (_structGrid.IsExists(pos) && _structGrid.GetID(pos) != -1)
-        {
-            if (Input.GetMouseButtonDown(0)) dragBox(_structGrid.GetID(pos));
-            else if (Input.GetMouseButtonDown(1))
-            {
-                if (ViewManager.Instance.TryView(_structGrid.GetBoxCopy(pos), _structGrid.MapToWorld(pos), this)) _structGrid.RemoveFromMap(_structGrid.GetID(pos));
-            }
-        }
-    }
-
     private async void dragBox(int mapID)
     {
         if (_dragging) return;
@@ -295,5 +282,21 @@ public class BoxGrid : MonoBehaviour
     public void AddBoxes(Box[] toAdd)
     {
         _structGrid.AddBoxes(toAdd);
+    }
+
+    public void ClickedLeft()
+    {
+        Vector2Int pos = _structGrid.WorldToMap(ScreenMath.worldMousePos());
+        if (!_structGrid.IsExists(pos) || _structGrid.GetID(pos) == -1) return;
+
+        dragBox(_structGrid.GetID(pos));
+    }
+
+    public void ClickedRight()
+    {
+        Vector2Int pos = _structGrid.WorldToMap(ScreenMath.worldMousePos());
+        if (!_structGrid.IsExists(pos) || _structGrid.GetID(pos) == -1) return;
+
+        if (ViewManager.Instance.TryView(_structGrid.GetBoxCopy(pos), _structGrid.MapToWorld(pos), this)) _structGrid.RemoveFromMap(_structGrid.GetID(pos));
     }
 }

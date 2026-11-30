@@ -8,6 +8,11 @@ public struct FlagRequirement : IClampable
 {
     [SerializeField] private string[] flags;
 
+    public int FlagCount()
+    {
+        return flags.Length;
+    }
+
     public bool IsMet()
     {
         foreach (var flag in flags) if (!Services.daysService.flag(flag)) return false;
@@ -39,6 +44,8 @@ public class DayResults
     public float maxTime { get; private set; }
     public float beatInTime { get; private set; }
     public string[] flagsTrueForDay { get; private set; }
+
+    public float accuracy() => rightDirectedBoxes / summaryBoxes;
 
     public DayResults(int summaryBoxes, int rightDirectedBoxes, float maxTime, float beatInTime, string[] flagsTrueForDay)
     {
@@ -85,9 +92,17 @@ public class Days : IDaysService
         return days[currentDay].dailyEvents();
     }
 
+    public bool IsLastDay() => currentDay == days.Length - 1;
+    public float maxMistakeProcent() => days[currentDay].maxMistakesProcent;
     public float dailyProb() => days[currentDay].boxLetterDamagedProbability;
 
     public float dayMaxTime() => days[currentDay].levelMaxTime;
+
+    public void Clear()
+    {
+        loreFlags.Clear();
+        currentDay = 0;
+    }
 
     public void Init(object[] toInject)
     {

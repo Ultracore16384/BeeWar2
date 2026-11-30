@@ -136,5 +136,19 @@ namespace Project.Libraries.TClamps
             obj = Component.FindFirstObjectByType<T>();
             return obj != null;
         }
+
+        /// <summary>
+        /// Clamps some float so that it = field % cutCycle
+        /// </summary>
+        /// <param name="field"></param>
+        /// <param name="cutCycle"></param>
+        /// <returns>Was there a change?</returns>
+        public static bool CutFloat(ref float field, float cutCycle)
+        {
+            float result = field % cutCycle;
+            bool changed = result != field;
+            field = result;
+            return changed;
+        }
     }
 }

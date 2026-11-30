@@ -8,14 +8,15 @@ using UnityEngine;
 using Project.Libraries.CustomCalculations;
 
 [Serializable]
-public class PersonEvent : IGameEvent
+public class PersonEvent : IGameEvent, IClampable
 {
     [SerializeField] private string[] phrases;
     [SerializeField] private GameObject personPrefab;
     [SerializeField] private Vector2[] _moves;
     [SerializeField] private float waitingT;
     [SerializeField] private ItemType whatTheyNeed;
-
+    [SerializeField] private float _speed;
+    [SerializeField] private bool endPersistentIfSuccess;
     [SerializeField] private string ifSuccess;
     [SerializeField] private int whenCargo;
 
@@ -28,13 +29,13 @@ public class PersonEvent : IGameEvent
         {
             Vector2 from = moves[i - 1];
             Vector2 to = moves[i];
-            float inTime = Vector2.Distance(from, to);
+            float inTime = Vector2.Distance(from, to) / _speed;
             personLogic.SetAnimator(CustomCalculations.getRotateSpriteIndexByPosDelta(from, to));
             await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.Lerp(f), s => personTransform.transform.position = s, from, to, 0, inTime, CancellationToken.None);
         }
     }
 
-    private async UniTask<string> Life()
+    private async UniTask<(string[], bool)> Life()
     {
         GameObject person = GameObject.Instantiate(personPrefab, _moves[0], Quaternion.identity);
         personTransform = person.transform;
@@ -44,11 +45,16 @@ public class PersonEvent : IGameEvent
         int winner = await UniTask.WhenAny(UniTask.WaitForSeconds(waitingT), personLogic.WaitForSuccess());
         await Move(_moves.Reverse().ToArray());
         personLogic.Destroy();
-        return winner == 1 ? ifSuccess : "None";
+
+        (string[], bool) result;
+        result.Item1 = winner == 1 ? new string[] { ifSuccess } : new string[] { };
+        result.Item2 = endPersistentIfSuccess && winner == 1;
+        return result;
     }
 
-    public UniTask<string> Do()
+    public UniTask<(string[], bool)> Do()
     {
+        Clamp();
         return Life();
     }
 
@@ -56,7 +62,7 @@ public class PersonEvent : IGameEvent
 
     public bool Clamp()
     {
-        bool[] mas = new bool[] { TClamps.RecreateIfEmpty(ref _moves), TClamps.ClampFloatMin(ref waitingT, 0f), TClamps.ClampIntMin(ref whenCargo, 0), TClamps.RecreateIfEmpty(ref phrases) };
+        bool[] mas = new bool[] { TClamps.RecreateIfEmpty(ref _moves), TClamps.ClampFloatMin(ref waitingT, 0f), TClamps.ClampIntMin(ref whenCargo, 0), TClamps.RecreateIfEmpty(ref phrases), TClamps.ClampFloatMin(ref _speed, 0f) };
         return mas.Any(b => b);
     }
 }
