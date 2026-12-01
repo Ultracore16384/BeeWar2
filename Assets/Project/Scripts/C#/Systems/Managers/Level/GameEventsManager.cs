@@ -26,11 +26,15 @@ public class GameEventsManager : MonoBehaviour
         int i = LevelManager.Instance.iteration;
         if (events.ContainsKey(i))
         {
-            LevelManager.Instance.SetReason("EventRuns", true);
+            LevelManager.Instance.setReason(("EventRuns", true));
             (string[], bool) result = await events[i].Do();
-            foreach (string str in result.Item1) LevelManager.Instance.AddFlag(str);
+            foreach (string str in result.Item1)
+            {
+                Services.daysService.AddFlag(str, true);
+                Debug.Log($"[GameEventsManager] Added flag {str} after event.");
+            }
             if (result.Item2) SceneTransitionManager.Instance.TransitionToScene("Ending");
-            LevelManager.Instance.SetReason("EventRuns", false);
+            LevelManager.Instance.setReason(("EventRuns", false));
         }
     }
 }

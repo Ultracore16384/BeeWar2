@@ -42,7 +42,7 @@ public struct Cargo : IClampable
 public struct DayNews : IClampable
 {
     public string news;
-    public FlagRequirement requement;
+    public FlagsRequirement requement;
 
     public bool Clamp()
     {
@@ -63,7 +63,7 @@ public class Day : ScriptableObject, IClampable
     public MapBox[] boxesNeedInFirstCargo;
     public string[] possibleFlags;
     public float levelMaxTime;
-    public float maxMistakesProcent;
+    public float minAccuracy;
     public float boxLetterDamagedProbability;
 
     private void OnValidate()
@@ -85,7 +85,7 @@ public class Day : ScriptableObject, IClampable
 
     public bool Clamp()
     {
-        bool[] Try = new bool[] { TClamps.RecreateWithClampIfEmpty(ref cargos), TClamps.RecreateWithClampIfEmpty(ref beginOfDayNews), TClamps.ClampFloat(ref boxLetterDamagedProbability, 0f, 1f), TClamps.ClampFloatMin(ref levelMaxTime, 0f), TClamps.ClampFloat(ref maxMistakesProcent, 0f, 1f), false };
+        bool[] Try = new bool[] { TClamps.RecreateWithClampIfEmpty(ref cargos), TClamps.RecreateWithClampIfEmpty(ref beginOfDayNews), TClamps.ClampFloat(ref boxLetterDamagedProbability, 0f, 1f), TClamps.ClampFloatMin(ref levelMaxTime, 0f), TClamps.ClampFloat(ref minAccuracy, 0f, 1f), false };
         if (dailyEventsInput != null)
         {
             List<IRealizationSerializable> temp = new List<IRealizationSerializable>();

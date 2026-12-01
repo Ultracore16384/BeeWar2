@@ -30,17 +30,18 @@ public class SceneTransitionManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void Start()
-    {
-        UM.UpdateMat(0f);
-        FadeImg.SetActive(false);
-    }
-
     private void Init()
     {
         Clamp();
         if (FadeImg == null) FadeImg = transform.GetComponentInChildren(typeof(Image)).gameObject;
         if (UM == null) UM = (UpdateMaterial)transform.GetComponentInChildren(typeof(UpdateMaterial));
+    }
+
+    private void Start()
+    {
+        UM.Init();
+        FadeImg.SetActive(true);
+        _ = Fade(false);
     }
 
     public bool TransitionToScene(string sceneName)
@@ -66,7 +67,6 @@ public class SceneTransitionManager : MonoBehaviour
         await UniTask.WaitForEndOfFrame();
         UM.Init();
 
-        FadeImg.SetActive(true);
         await Fade(true);
         Services.sceneTransition.ExitTheGame();
     }
@@ -78,7 +78,6 @@ public class SceneTransitionManager : MonoBehaviour
         await UniTask.WaitForEndOfFrame();
         UM.Init();
 
-        FadeImg.SetActive(true);
         await Fade(true);
 
         if (Services.sceneTransition.LoadSceneAsync(sceneName, out AsyncOperation operation))
@@ -90,14 +89,17 @@ public class SceneTransitionManager : MonoBehaviour
         }
 
         await Fade(false);
-        FadeImg.SetActive(false);
 
         _transition = false;
     }
 
     private async UniTask Fade(bool begin)
     {
-        await VisualTasks.LerpAlpha(f => VisualTasks.Lerp(f), s => UM.UpdateMat(s), begin, FadeT, CancellationToken.None);    
+        if (begin) FadeImg.SetActive(true);
+
+        await VisualTasks.LerpAlpha(f => VisualTasks.Lerp(f), s => UM.UpdateMat(s), begin, FadeT, CancellationToken.None);
+
+        if (!begin) FadeImg.SetActive(false);
     }
 
     private void OnValidate()

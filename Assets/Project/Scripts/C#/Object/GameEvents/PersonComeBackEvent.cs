@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [Serializable]
@@ -26,40 +27,58 @@ public class PersonComeBackEvent : IGameEvent, IClampable
     private Transform personTransform;
     private EventPerson personLogic;
 
-    private async UniTask Move(Vector2 from, Vector2 to)
+    private async UniTask Move(Vector2[] moves)
     {
-        personLogic.SetAnimator(CustomCalculations.getRotateSpriteIndexByPosDelta(from, to));
-        float inTime = Vector2.Distance(from, to) / Mathf.Max(_speed, 0.01f);
-        await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.Lerp(f), s => personTransform.position = s, from, to, 0, inTime, CancellationToken.None);
+        for (int i = 1; i < moves.Length; i++)
+        {
+            Vector2 from = moves[i - 1];
+            Vector2 to = moves[i];
+            float inTime = Vector2.Distance(from, to) / _speed;
+            personLogic.SetAnimator(CustomCalculations.getRotateSpriteIndexByPosDelta(from, to));
+            await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.Lerp(f), s => personTransform.transform.position = s, from, to, 0, inTime, CancellationToken.None);
+        }
     }
 
-    private async UniTask<(string[], bool)> Life()
+    private async UniTask Timer(float to)
+    {
+        float startTime = Time.time;
+        while (Time.time < to)
+        {
+            await UniTask.Yield();
+        }
+    }
+
+    private async UniTask<(string[] flags, bool success)> Life()
     {
         GameObject person = GameObject.Instantiate(personPrefab, _moves[0], Quaternion.identity);
         personTransform = person.transform;
         personLogic = person.GetComponent<EventPerson>();
         personLogic.Init(whatTheyNeed);
 
-        float startTime = Time.time;
+        float toT = Time.time + summaryT;
+
+        Vector2[] reversedMoves = _moves.Reverse().ToArray();
+
         List<string> flagResult = new List<string>();
+        DialogueManager.Instance.AddToQueuePersistent(new Dialogue[] { new Dialogue(phrases, null) });
+
         for (int i = 0; i < comeCount; i++)
         {
-            float remaining = summaryT - (Time.time - startTime);
-            if (remaining <= 0f) break;
-
-            for (int j = 1; j < _moves.Length; j++) await Move(_moves[j - 1], _moves[j]);
-
-            DialogueManager.Instance.AddToQueuePersistent(new Dialogue[] { new Dialogue(phrases, null) });
-
-            int winner = await UniTask.WhenAny(UniTask.WaitForSeconds(remaining), personLogic.WaitForSuccess());
-            if (winner == 1) flagResult.Add(ifSuccess[i]);
-
-            for (int j = _moves.Length - 1; j > 0; j--) await Move(_moves[j], _moves[j - 1]);
+            await Move(_moves);
+            int winner = await UniTask.WhenAny(Timer(toT), personLogic.WaitForSuccess(CancellationToken.None));
+            if (winner == 0)
+            {
+                break;
+            }
+            if (personLogic.Init(whatTheyNeed)) flagResult.Add(ifSuccess[i]);
+            await Move(reversedMoves);
         }
+        await Move(reversedMoves);
+        GameObject.Destroy(person);
 
-        personLogic.Destroy();
-        return (flagResult.ToArray(), flagResult.Count <= howLessToPersistentEnd);
+        return (flagResult.ToArray(), flagResult.Count < howLessToPersistentEnd);
     }
+
 
     public UniTask<(string[], bool)> Do()
     {

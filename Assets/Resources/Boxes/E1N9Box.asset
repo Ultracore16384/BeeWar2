@@ -16,7 +16,7 @@ MonoBehaviour:
   - tile: {fileID: 5766817801747671373}
     shift: {x: 0, y: 0}
   icon: {fileID: 2110352869, guid: eba0d1545f383994ca2e6dfe660eeb20, type: 3}
-  mass: 1
+  mass: 0.1
   boxDown:
   - massive: []
   - massive: []

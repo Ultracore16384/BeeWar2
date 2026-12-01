@@ -10,6 +10,7 @@ using System;
 using System.Linq;
 using TMPro;
 using UnityEngine.Events;
+using System.Threading.Tasks;
 
 public class ViewManager : MonoBehaviour
 {
@@ -74,7 +75,6 @@ public class ViewManager : MonoBehaviour
         }
 
         if (Input.GetMouseButtonDown(0) && pickedSomeThing() && isInstrument(out IInstrument inst)) inst.Do();
-        if (Input.GetKeyDown(KeyCode.Tab)) TryView(null, Vector2.zero, FindFirstObjectByType<BoxGrid>());
     }
 
     public bool isBoxBuilded()
@@ -114,7 +114,7 @@ public class ViewManager : MonoBehaviour
     private VItem InstantiateItem(Item item, Vector3 position)
     {
         VItem created = Instantiate(ItemPrefab, position, Quaternion.identity, itemsParent.transform).GetComponent<VItem>();
-        created.Init(item, curBox.onMap.name);
+        created.Init(item, curBox != null? curBox.onMap.name: "");
         return created;
     }
 
@@ -135,14 +135,16 @@ public class ViewManager : MonoBehaviour
 
             left.AddToStack(obj);
         }
-        if (isBoxBuilded()) fromGrid.AddBoxes(new Box[] { curBox });
+        if (curBox != null && isBoxBuilded()) fromGrid.AddBoxes(new Box[] { curBox });
         curBox = null;
         await closeView();
+        boxImg.gameObject.SetActive(false);
+        listImg.gameObject.SetActive(false);
     }
 
     public bool TryBrokeBox()
     {
-        if (!isBoxBuilded() || curBox == null || !isBoxBuilded()) return false;
+        if (!isBoxBuilded() || curBox == null || !isActive()) return false;
 
         boxImg.gameObject.SetActive(false);
         InstantiateItem(curBox.onMap.boxDown[(int)curBox.data.load].massive[0], boxImg.position);
@@ -157,12 +159,13 @@ public class ViewManager : MonoBehaviour
         curBox = box;
         boxImg.gameObject.SetActive(true);
         boxImgImage.sprite = box.onMap.icon;
+        listImg.gameObject.SetActive(true);
         SetDataList(curBox);
     }
 
     public bool TryBuildBox()
     {
-        if (isBoxBuilded()) return false;
+        if (!isActive() || isBoxBuilded()) return false;
 
         Dictionary<string, VItem> boxDowns = new Dictionary<string, VItem>();
         List<VItem> boxUps = new List<VItem>();
@@ -236,6 +239,11 @@ public class ViewManager : MonoBehaviour
         BuildBox(box);
         View(worldPos);
         return true;
+    }
+
+    public void TryView()
+    {
+        TryView(null, Vector2.zero, FindFirstObjectByType<BoxGrid>());
     }
 
     private async void View(Vector2 worldPos)

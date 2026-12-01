@@ -26,6 +26,6 @@ public class UpdateMaterial : MonoBehaviour
 
     public void UpdateMat(float time)
     {
-        material.SetFloat("_Radius", _maxRadius * time);        
+        material.SetFloat("_Radius", _maxRadius * time);
     }
 }

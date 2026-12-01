@@ -506,7 +506,7 @@ MonoBehaviour:
   - tile: {fileID: -8487969467022690111}
     shift: {x: 1, y: 0}
   icon: {fileID: 839296129, guid: eba0d1545f383994ca2e6dfe660eeb20, type: 3}
-  mass: 2
+  mass: 0.2
   boxDown:
   - massive:
     - {fileID: 11400000, guid: 697db658111209f48bcaedd807b35153, type: 2}

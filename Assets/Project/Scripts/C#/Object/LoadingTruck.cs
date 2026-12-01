@@ -35,7 +35,7 @@ public class LoadingTruck : MonoBehaviour, IClampable
 
     private async UniTask Move()
     {
-        LevelManager.Instance.SetReason($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", true);
+        LevelManager.Instance.setReason(($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", true));
         _animator.SetBool("Moving", true);
         loadingZone.SetActive(false);
         transform.localScale = new Vector3(1f, 1f, 1f);
@@ -44,7 +44,7 @@ public class LoadingTruck : MonoBehaviour, IClampable
         await VisualTasks.LerpVector2ToVector2WithZ(f => VisualTasks.SILerp(f), setPos: v => transform.position = v, end, start, 0f, summaryMovesIn * 0.5f, CancellationToken.None);
         transform.localScale = new Vector3(1f, 1f, 1f);
         loadingZone.SetActive(true);
-        LevelManager.Instance.SetReason($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", false);
+        LevelManager.Instance.setReason(($"LoadingTruck{gameObject.GetInstanceID().ToString()}Moves", false));
         _animator.SetBool("Moving", false);
     }
 

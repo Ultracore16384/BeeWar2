@@ -43,7 +43,7 @@ public class PersonEvent : IGameEvent, IClampable
         personLogic.Init(whatTheyNeed);
         await Move(_moves);
         DialogueManager.Instance.AddToQueuePersistent(new Dialogue[] { new Dialogue(phrases, null) });
-        int winner = await UniTask.WhenAny(UniTask.WaitForSeconds(waitingT), personLogic.WaitForSuccess());
+        int winner = await UniTask.WhenAny(UniTask.WaitForSeconds(waitingT), personLogic.WaitForSuccess(CancellationToken.None));
         await Move(_moves.Reverse().ToArray());
         personLogic.Destroy();
 

@@ -3,10 +3,19 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-[System.Serializable]
-public struct FlagRequirement : IClampable
+[Serializable]
+public struct FlagRequirement
 {
-    [SerializeField] private string[] flags;
+    [SerializeField] private string flag;
+    [SerializeField] private bool state;
+
+    public bool IsMet() => Services.daysService.flag(flag) == state;
+}
+
+[System.Serializable]
+public struct FlagsRequirement : IClampable
+{
+    [SerializeField] private FlagRequirement[] flags;
 
     public int FlagCount()
     {
@@ -15,7 +24,7 @@ public struct FlagRequirement : IClampable
 
     public bool IsMet()
     {
-        foreach (var flag in flags) if (!Services.daysService.flag(flag)) return false;
+        foreach (var flag in flags) if (!flag.IsMet()) return false;
         return true;
     }
 
@@ -45,7 +54,7 @@ public class DayResults
     public float beatInTime { get; private set; }
     public string[] flagsTrueForDay { get; private set; }
 
-    public float accuracy() => rightDirectedBoxes / summaryBoxes;
+    public float accuracy() => rightDirectedBoxes / (float)Mathf.Max(summaryBoxes, 1);
 
     public DayResults(int summaryBoxes, int rightDirectedBoxes, float maxTime, float beatInTime, string[] flagsTrueForDay)
     {
@@ -94,8 +103,8 @@ public class Days : IDaysService
 
     public MapBox[] anySituationFirstCargoLoadedWith() => days[currentDay].boxesNeedInFirstCargo;
     public Item[] startItems() => days[currentDay].startItems;
-    public bool IsLastDay() => currentDay == days.Length - 1;
-    public float maxMistakeProcent() => days[currentDay].maxMistakesProcent;
+    public bool IsLastDay() => currentDay >= days.Length - 1;
+    public float minAccuracy() => days[currentDay].minAccuracy;
     public float dailyProb() => days[currentDay].boxLetterDamagedProbability;
 
     public float dayMaxTime() => days[currentDay].levelMaxTime;
@@ -117,9 +126,15 @@ public class Days : IDaysService
     public void AddDay(DayResults results)
     {
         if (results == null) return;
-        foreach (string f in days[currentDay].possibleFlags) loreFlags.Add(f, false);
-        foreach (string flag in results.flagsTrueForDay) loreFlags[flag] = true;
+        foreach (string f in days[currentDay].possibleFlags) AddFlag(f, false);
+        foreach (string flag in results.flagsTrueForDay) AddFlag(flag, true);
         currentDay++;
+    }
+
+    public void AddFlag(string flag, bool state)
+    {
+        if (!loreFlags.ContainsKey(flag)) loreFlags.Add(flag, state);
+        else loreFlags[flag] = state;
     }
 
     public Type[] WhatINeed() => new Type[] { };

@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransitionManager
   FadeImg: {fileID: 7324397498263343208}
   UM: {fileID: 8621359340889741635}
-  FadeT: 0.5
+  FadeT: 1
 --- !u!1 &5141280682308819495
 GameObject:
   m_ObjectHideFlags: 0

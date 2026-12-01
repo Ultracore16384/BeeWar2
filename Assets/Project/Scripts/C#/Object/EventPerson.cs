@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 
 public class EventPerson : MonoBehaviour
@@ -29,16 +30,19 @@ public class EventPerson : MonoBehaviour
         }
     }
 
-    public void Init(string checkFor)
+    public bool Init(string checkFor)
     {
         this._checkFor = checkFor;
+        bool old = _gotIt;
+        _gotIt = false;
+        return old;
     }
 
-    public async UniTask WaitForSuccess()
+    public async UniTask WaitForSuccess(CancellationToken token)
     {
         while (!_gotIt)
         {
-            await UniTask.Yield();
+            await UniTask.Yield(token);
         }
     }
 

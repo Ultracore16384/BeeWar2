@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Ending", menuName = "ScriptableObjects/Ending")]
 public class Ending : ScriptableObject, IClampable
 {
-    public FlagRequirement Requirement;
+    public FlagsRequirement Requirement;
     public string text;
     public Sprite sprite;
 

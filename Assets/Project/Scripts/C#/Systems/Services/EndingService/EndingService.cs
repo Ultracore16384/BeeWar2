@@ -17,7 +17,12 @@ public class EndingService : IEndingService, IClampable
     public Ending getEnding()
     {
         if (persistent != null) return persistent;
-        for (int i = 0; i < Sorted.Length; i++) if (Sorted[i].Requirement.IsMet()) return Sorted[i];
+
+        for (int i = 0; i < Sorted.Length; i++)
+        {
+            Debug.Log($"[EndingService] {i} {Sorted[i].name}.");
+            if (Sorted[i].Requirement.IsMet()) return Sorted[i];
+        }
         return Default;
     }
 
